@@ -94,15 +94,13 @@ function boot(){sb=supabase.createClient(CFG.URL,CFG.KEY);
  sb.auth.getSession().then(({data})=>{user=data.session?.user||null;start()});
  sb.auth.onAuthStateChange((_e,s)=>{const nu=s?.user||null;if((nu?.id||null)!==(user?.id||null)){user=nu;start()}});
  window.onhashchange=()=>{if(user&&P.length)render()}}
-let starting=false,again=false;
-async function start(){if(starting){again=true;return}starting=true;try{await start2()}finally{starting=false;if(again){again=false;start()}}}
-async function start2(){
+async function start(){
  if(!user){login();return}
  $("#who").innerHTML=esc(user.email)+' · <a href="#" onclick="sb.auth.signOut();return false">Sign out</a>';
  $("#app").innerHTML='<p class="mut">Loading your essays…</p>';
  await load();
- const stale=U.some(u=>/UCAS|Common App/.test(u.name))||T.some(t=>t.name=="Academic preparation")||new Set(U.map(u=>u.name)).size!=U.length||new Set(T.map(t=>t.name)).size!=T.length;
- if(stale){if(P.every(p=>!plain(p.content))){const z="00000000-0000-0000-0000-000000000000";await run(sb.from("universities").delete().neq("id",z));await run(sb.from("topics").delete().neq("id",z));U=[];T=[];P=[]}else{toast("Duplicate setup found but you have drafts - send me a screenshot before changing anything.")}}
+ const stale=U.some(u=>/UCAS|Common App/.test(u.name))||T.some(t=>t.name=="Academic preparation");
+ if(stale){if(P.every(p=>!plain(p.content))){const z="00000000-0000-0000-0000-000000000000";await run(sb.from("universities").delete().neq("id",z));await run(sb.from("topics").delete().neq("id",z));U=[];T=[];P=[]}else{toast("Older version found with drafts - contact me before resetting.")}}
  if(!U.length&&!T.length&&!P.length){await seed();await load()}
  if(!sel.length)sel=U.slice(0,3).map(u=>u.id);
  render()}
@@ -133,7 +131,7 @@ function home(){
  <h2 style="margin:26px 0 12px">✅ School checklist</h2><div class="grid g3">${U.map(schoolCard).join("")}</div>
  <h2 style="margin:30px 0 4px">🧩 Pick a topic to write</h2><p class="mut" style="margin:0 0 12px">Each topic gathers the prompts from different schools that ask for the same kind of story. Write one strong draft, then adapt it.</p>
  <div class="grid g4">${T.map(topicCard).join("")}</div>
- <h2 style="margin:30px 0 12px">🔵 Where schools overlap</h2><div class="glass"><p class="mut" style="margin:0 0 4px">Each big circle is a school. Each bubble is a topic, placed between the schools that ask it. Bubbles near the middle are shared by many schools. Tap a bubble for details.</p>${venn()}</div>
+ <h2 style="margin:30px 0 12px">🔵 Where schools overlap</h2><div class="glass"><div class="row" style="margin-bottom:6px">${U.map(u=>`<span class="pill ${sel.includes(u.id)?"on":""}" onclick="togSel('${u.id}')">${esc(u.name)}</span>`).join("")}<span class="mut">pick up to 3</span></div>${venn()}</div>
  <div class="glass" style="margin-top:16px;overflow:auto"><h3>All schools × topics</h3>${matrix()}</div>`}
 function schoolCard(u){const ps=P.filter(p=>p.university_id==u.id),dn=ps.filter(p=>p.submitted).length,all=ps.length&&dn==ps.length,dl=dleft(u.deadline);
  return `<div class="glass school ${all?"all":""}"><div class="row sp"><h3 style="margin:0">${esc(u.name)}</h3>${all?'<span class="pill done">✓ Complete</span>':`<span class="mut">${dn}/${ps.length}</span>`}</div>
@@ -146,19 +144,17 @@ function topicCard(t){const ps=P.filter(p=>p.topic_id==t.id),dn=ps.filter(p=>p.s
 function togSel(id){sel=sel.includes(id)?sel.filter(x=>x!=id):[...sel,id].slice(-3);region=null;home()}
 function matrix(){return `<table class="mx"><tr><th>Topic</th>${U.map(u=>`<th>${esc(u.name)}</th>`).join("")}</tr>${T.map(t=>`<tr><td><span style="color:${t.color}">●</span> ${esc(t.name)}</td>${U.map(u=>{const ps=P.filter(p=>p.topic_id==t.id&&p.university_id==u.id);return `<td>${ps.map(p=>`<span class="dot" style="background:${p.submitted?"#1fb87a":t.color}" title="${esc(p.title)}" onclick="openP('${p.id}')">${p.submitted?"✓":""}</span>`).join(" ")||'<span class="mut">·</span>'}</td>`}).join("")}</tr>`).join("")}</table><p class="mut">* optional on the school's own application. Green = submitted.</p>`}
 function venn(){
- const n=U.length;if(!n)return"";const cx=290,cy=280,R=100,r=125;
- const ang=i=>-Math.PI/2+i*2*Math.PI/n,ctr=U.map((u,i)=>[cx+R*Math.cos(ang(i)),cy+R*Math.sin(ang(i))]);
- const groups={};
- T.forEach(t=>{const idx=U.map((u,i)=>P.some(p=>p.topic_id==t.id&&p.university_id==u.id)?i:-1).filter(i=>i>=0);if(!idx.length)return;const k=idx.join(",");(groups[k]=groups[k]||[]).push({t,idx})});
- const bubbles=[];Object.values(groups).forEach(g=>{g.forEach((o,j)=>{let x=0,y=0;o.idx.forEach(i=>{x+=ctr[i][0];y+=ctr[i][1]});x/=o.idx.length;y/=o.idx.length;
-  if(o.idx.length==1){const i=o.idx[0];x=cx+(R+60)*Math.cos(ang(i));y=cy+(R+60)*Math.sin(ang(i))}
-  const off=(j-(g.length-1)/2)*44;x+=off;bubbles.push({...o,x,y})})});
- const svg=`<svg viewBox="0 0 580 580" style="max-width:640px;width:100%;margin:auto;display:block">
- ${U.map((u,i)=>`<circle cx="${ctr[i][0]}" cy="${ctr[i][1]}" r="${r}" fill="${COLORS[i%6]}" fill-opacity=".14" stroke="${COLORS[i%6]}" stroke-width="2"/>`).join("")}
- ${U.map((u,i)=>{const lx=cx+(R+r+28)*Math.cos(ang(i)),ly=cy+(R+r+22)*Math.sin(ang(i));return `<text x="${lx}" y="${ly}" text-anchor="middle" font-size="14" font-weight="800" fill="${COLORS[i%6]}">${esc(u.name)}</text>`}).join("")}
- ${bubbles.map(b=>{const on=region==b.t.id,info=TI(b.t.name);return `<g class="reg" onclick="region='${b.t.id}';home()"><title>${esc(b.t.name)}</title><circle cx="${b.x}" cy="${b.y}" r="${on?25:21}" fill="${b.t.color}" stroke="#fff" stroke-width="${on?3:1.5}"/><text x="${b.x}" y="${b.y+6}" text-anchor="middle" font-size="18">${info.icon||"📝"}</text><text x="${b.x}" y="${b.y+36}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff" stroke="#0e0b23" stroke-width="3" paint-order="stroke">${esc(b.t.name.split(" ").slice(0,2).join(" "))}</text></g>`}).join("")}</svg>`;
- let det='<p class="mut" style="text-align:center;margin:6px 0 0">Tap a bubble to see which schools share that topic.</p>';
- if(region){const t=T.find(x=>x.id==region);if(t){const ps=P.filter(p=>p.topic_id==t.id);det=`<div class="note" style="background:rgba(139,123,255,.12);border-color:rgba(139,123,255,.4)"><b style="color:${t.color}">${esc(t.name)}</b> is asked by ${new Set(ps.map(p=>p.university_id)).size} school(s):<br>${ps.map(p=>`<a href="#" onclick="openP('${p.id}');return false" class="pill ${p.submitted?"done":""}" style="margin:4px 4px 0 0">${p.submitted?"✓ ":""}${esc(uni(p.university_id).name)}</a>`).join("")}</div>`}}
+ const S=sel.map(id=>U.find(u=>u.id==id)).filter(Boolean);if(S.length<2)return'<p class="mut">Pick 2–3 schools to see which topics they share.</p>';
+ const ids=S.map(u=>u.id),key=a=>a.join("+"),tu={};P.forEach(p=>{(tu[p.topic_id]=tu[p.topic_id]||new Set()).add(p.university_id)});
+ const regs={};T.forEach(t=>{const ins=S.filter(u=>tu[t.id]?.has(u.id)).map(u=>u.id);if(!ins.length)return;(regs[key(ins)]=regs[key(ins)]||[]).push(t)});
+ const pos3={[ids[0]]:[105,100],[ids[1]]:[295,100],[ids[2]]:[200,285],[key([ids[0],ids[1]])]:[200,92],[key([ids[0],ids[2]])]:[142,205],[key([ids[1],ids[2]])]:[258,205],[key(ids)]:[200,160]};
+ const pos2={[ids[0]]:[85,150],[ids[1]]:[315,150],[key(ids)]:[200,150]};const pos=S.length==3?pos3:pos2;
+ const circ=S.length==3?[[150,130],[250,130],[200,215]]:[[140,150],[260,150]],r=S.length==3?95:105;
+ const svg=`<svg viewBox="0 0 400 ${S.length==3?345:300}" style="max-width:500px;width:100%;margin:auto;display:block">${circ.map((c,i)=>`<circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="${COLORS[i]}" fill-opacity=".3" stroke="${COLORS[i]}" stroke-width="2"/>`).join("")}
+ ${S.map((u,i)=>`<text x="${S.length==3?[45,355,200][i]:[70,330][i]}" y="${S.length==3?[20,20,340][i]:20}" text-anchor="middle" font-size="13" font-weight="700" fill="${COLORS[i]}">${esc(u.name)}</text>`).join("")}
+ ${Object.entries(pos).map(([k,[x,y]])=>{const n=(regs[k]||[]).length;const on=region==k;return `<g class="reg" onclick="region='${k}';home()"><circle cx="${x}" cy="${y}" r="21" fill="${on?"#8b7bff":"#fff"}" fill-opacity=".92"/><text x="${x}" y="${y+3}" text-anchor="middle" font-size="16" font-weight="800" fill="${on?"#fff":"#1b1535"}">${n}</text><text x="${x}" y="${y+14}" text-anchor="middle" font-size="7" fill="${on?"#fff":"#6b6585"}">topics</text></g>`}).join("")}</svg>`;
+ let det='<p class="mut" style="text-align:center">Tap a number to see the topics those schools share.</p>';
+ if(region){const ts=regs[region]||[];const names=region.split("+").map(i=>uni(i).name).join(" + ");det=ts.length?`<div class="note" style="background:rgba(139,123,255,.12);border-color:rgba(139,123,255,.4)"><b>${esc(names)}</b> share:<br>${ts.map(t=>`<div style="margin-top:6px"><b style="color:${t.color}">${esc(t.name)}</b> - ${P.filter(p=>p.topic_id==t.id&&region.split("+").includes(p.university_id)).map(p=>`<a href="#" onclick="openP('${p.id}');return false">${esc(uni(p.university_id).name)}</a>`).join(", ")}</div>`).join("")}</div>`:'<p class="mut" style="text-align:center">No topics only in that region.</p>'}
  return svg+det}
 
 /* ---------- TOPIC PAGE ---------- */
