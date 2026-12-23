@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Application Hub</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<title>Application Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.core.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill-cursors@4.0.2/dist/quill-cursors.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -73,10 +73,31 @@ table.mx{width:100%;border-collapse:collapse;font-size:13px}.mx th,.mx td{paddin
 .eh{display:flex;gap:14px;align-items:center;margin:8px 0 10px}.cardsel{cursor:pointer;padding:12px 14px;border-radius:16px;border:1px solid var(--bd);font-size:13.5px;line-height:1.5}.cardsel.on{border-color:var(--pri);background:rgba(169,139,255,.14)}
 .hide-counts .cnt,.hide-counts .mring,.hide-counts .sel{display:none}
 @media(max-width:700px){header{padding:14px 18px}.paper .ql-editor,.paper .basic{padding:22px 6%}main{padding:0 14px}}
+
+@keyframes flow{to{background-position:300% 0}}
+.hgrid{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin-top:22px;align-items:start}.hside{display:flex;flex-direction:column;gap:16px}.hv{padding:14px}
+.aboutHome .ql-editor,.aboutHome .basic{min-height:190px;max-height:320px;overflow:auto}
+.g4s{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.tcard.sm{padding:12px 14px}.tcard.sm h3{font-size:14.5px;margin:4px 0 8px}.tcard.sm .ico{font-size:22px}.tcard.sm .pill{font-size:11px;padding:2px 9px}
+.srow summary{display:flex;gap:10px;align-items:center;cursor:pointer;padding:7px 0;font-size:14px;list-style:none;border-bottom:1px solid var(--bd)}.srow summary::-webkit-details-marker{display:none}.srow[open] summary{border-color:transparent}.srow>div{padding-left:28px}
+.divider{height:1px;background:var(--bd);margin:12px 0 8px}
+.wlay{display:flex;gap:14px;align-items:flex-start;margin-top:14px;justify-content:center}.wmain{flex:1 1 0;min-width:0;max-width:900px}.wmain.hidden{display:none}
+.wside{flex:0 1 400px;display:flex;flex-direction:column;gap:12px;min-width:300px;max-height:calc(100vh - 40px);overflow:auto}.wside.empty{display:none}
+.wlay.brain{justify-content:flex-start}.wlay.brain .wside{flex:1;max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));max-height:none;align-items:start}.wlay.brain .wside.empty{display:none}
+.wlay.brain .wside .pn.hidden{display:none}
+.pn{min-width:0}.dock{display:flex;flex-direction:column;gap:6px;position:sticky;top:14px;flex:none}.dock hr{border:0;border-top:1px solid var(--bd);width:100%;margin:2px 0}
+.dock button{width:60px;border:1px solid var(--bd);background:rgba(255,255,255,.04);color:var(--mut);border-radius:14px;padding:7px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit}.dock button span{font-size:17px}.dock button small{font-size:9.5px;letter-spacing:.02em}.dock button:hover{background:rgba(255,255,255,.1);color:#fff}.dock button.on{border-color:var(--pri);background:rgba(169,139,255,.22);color:#fff}
+.pstrip{border-left:2px solid var(--c);padding:6px 0 6px 16px;margin:8px 0}.ptxt{font-size:15px;line-height:1.55;margin:6px 0 4px}.clamp{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.paper .ql-editor,.paper .basic{min-height:520px}
+#mega{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:#070615}#mega.show{display:grid}#mcv{position:absolute;inset:0}
+.mbox{position:relative;text-align:center;padding:20px;animation:mpulse 1.6s ease-in-out infinite}
+.mt1,.mt2,.mt3{font-weight:800;line-height:1.05;letter-spacing:-.02em;background:linear-gradient(90deg,#ff8a4c,#ff4fa3,#d94bd8,#8b6bff,#4aa8ff,#ff8a4c);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 3s linear infinite;text-shadow:0 0 40px rgba(255,79,163,.35)}
+.mt1{font-size:clamp(34px,7vw,92px)}.mt2{font-size:clamp(30px,6vw,80px);margin-top:10px}.mt3{font-size:clamp(46px,11vw,150px);margin:14px 0 26px}@keyframes mpulse{50%{transform:scale(1.04)}}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}.wlay{flex-direction:column;align-items:stretch}.dock{flex-direction:row;flex-wrap:wrap;position:static;order:-1}.dock hr{display:none}.wside{flex:1;max-height:none}}
 </style></head><body>
 <canvas id="bg"></canvas><div class="veil"></div><canvas id="cv"></canvas><div id="toast"></div>
 <div id="modal"><div class="box"><div style="font-size:56px">✨</div><h2 id="mt" style="margin:8px 0">Essay submitted</h2><p id="mmsg" class="mut"></p><button class="btn solid" onclick="closeM()">Keep going</button></div></div>
-<header><span class="logo" onclick="location.hash=''">Application Hub</span><nav><a onclick="location.hash=''">Home</a><a onclick="location.hash='#/team'">Team</a><a onclick="location.hash='#/backup'">Backup</a><a onclick="togCalm()">Calm background</a></nav><span id="who"></span></header>
+<div id="mega"><canvas id="mcv"></canvas><div class="mbox"><div class="mt1">I AM SO PROUD OF YOU!</div><div class="mt2">YOU ARE THE BEST EVER!</div><div class="mt3">WHOOOOOO!</div><button class="btn solid" onclick="closeMega()">Take a bow 🎉</button></div></div>
+<header><span class="logo" onclick="location.hash=''">Application Studio</span><nav><a onclick="location.hash=''">Home</a><a onclick="location.hash='#/team'">Team</a><a onclick="location.hash='#/backup'">Backup</a><a onclick="togCalm()">Calm background</a></nav><span id="who"></span></header>
 <main id="app"></main>
 <script type="module">
 try{
@@ -99,7 +120,7 @@ const BASE=["Brainstorm ideas","Outline the structure","Write first draft","Revi
 const COLORS=["#ff8a4c","#ff6b8b","#ff4fa3","#d94bd8","#8b6bff","#4aa8ff","#2fd4c4"];
 const HL=["#fff176","#ffb3d1","#a5f3c9","#a9d6ff"];
 let sb,user,WS=null,AB="",U=[],T=[],P=[],M=[],COM=[],DR=[],EDS={},CUR=null,LIBOK=false,RT=null,starting=false,again=false,sentT=null;
-let PS=JSON.parse(localStorage.ps||'{"main":true,"ex":false,"ideas":false,"about":false,"ref":false,"com":false,"tips":true,"vers":false,"sent":false}');
+let PS=JSON.parse(localStorage.ps2||'{"ex":false,"ideas":false,"about":false,"ref":false,"com":false,"tips":false,"vers":false,"sent":false}');
 let BRAIN=false,HIDEC=localStorage.hidec=="1",CALM=localStorage.calm=="1",fs=+(localStorage.fs||18),region=null,ucTab="all",refHTML="",refSrc="";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -180,10 +201,10 @@ async function dedupe(){
 function subRT(){if(RT)sb.removeChannel(RT);const f=`workspace_id=eq.${WS}`;
  RT=sb.channel("ws-"+WS).on("postgres_changes",{event:"*",schema:"public",table:"prompts",filter:f},onP).on("postgres_changes",{event:"*",schema:"public",table:"comments",filter:f},onC).on("postgres_changes",{event:"*",schema:"public",table:"drafts",filter:f},onD).subscribe()}
 function onP(pl){const r=pl.new;if(pl.eventType=="DELETE"){P=P.filter(x=>x.id!=pl.old.id);return}
- const o=P.find(x=>x.id==r.id);if(!o){P.push(r);if(!route().p)home();return}
+ const o=P.find(x=>x.id==r.id);if(!o){P.push(r);if(route().v=="home")homeParts();return}
  const keep=CUR==o.id?{content:o.content,ideas:o.ideas}:{};const subDiff=o.submitted!=r.submitted,chDiff=JSON.stringify(o.checklist)!=JSON.stringify(r.checklist)||JSON.stringify(o.dos)!=JSON.stringify(r.dos)||JSON.stringify(o.donts)!=JSON.stringify(r.donts);
  Object.assign(o,r,keep);const rt=route();
- if(rt.v=="home"&&!document.activeElement?.closest?.("input,textarea"))home();
+ if(rt.v=="home")homeParts();
  else if(CUR==o.id){if(subDiff)for(const k in EDS)if(EDS[k].p?.id==o.id){EDS[k].setReadOnly?.(o.submitted);updAct(k,o)}if(chDiff&&!document.activeElement?.closest?.(".pn input")){renderTips();refreshHead()}}}
 function onC(pl){if(pl.eventType=="DELETE"){COM=COM.filter(x=>x.id!=pl.old.id)}else{const r=pl.new;const i=COM.findIndex(x=>x.id==r.id);if(i>=0)COM[i]=r;else if(r.prompt_id==CUR)COM.push(r)}renderComments()}
 function onD(pl){if(pl.eventType=="DELETE")DR=DR.filter(x=>x.id!=pl.old.id);else{const r=pl.new;const i=DR.findIndex(x=>x.id==r.id);if(i>=0)DR[i]=r;else if(r.prompt_id==CUR)DR.unshift(r)}renderVers()}
@@ -228,7 +249,7 @@ async function mkCollab(ed){const o=ed.o,{Y,Quill,QuillBinding,QuillCursors,Awar
  ed.destroy=async()=>{dead=true;clearTimeout(tm2);clearTimeout(tm1);const h=q.root.innerHTML;if(h!=last)o.onHTML&&o.onHTML(h);await save();try{bind.destroy();aw.destroy();sb.removeChannel(ch)}catch(e){}};
  o.onChange&&o.onChange(q.root.innerHTML);last=q.root.innerHTML}
 function cleanup(){for(const k in EDS){try{EDS[k].destroy&&EDS[k].destroy()}catch(e){}}EDS={};clearInterval(sentT);document.body.dataset.page=""}
-const tbHTML=k=>`<div class="tb"><button onclick="EDS['${k}']?.fmt('bold')"><b>B</b></button><button onclick="EDS['${k}']?.fmt('italic')"><i>I</i></button><button onclick="EDS['${k}']?.fmt('underline')"><u>U</u></button><button onclick="EDS['${k}']?.fmt('ul')">•</button><button onclick="EDS['${k}']?.fmt('h')">H</button><button onclick="EDS['${k}']?.fmt('undo')">↶</button><button onclick="EDS['${k}']?.fmt('redo')">↷</button><span class="mut" style="margin:0 2px">Highlight</span>${HL.map(c=>`<button class="sw" title="Highlight" style="background:${c}" onclick="EDS['${k}']?.fmt('hl','${c}')"></button>`).join("")}<button onclick="EDS['${k}']?.fmt('hl',false)" title="Remove highlight">✕</button></div>`;
+const tbHTML=k=>`<div class="tb"><button onclick="EDS['${k}']?.fmt('bold')"><b>B</b></button><button onclick="EDS['${k}']?.fmt('italic')"><i>I</i></button><button onclick="EDS['${k}']?.fmt('underline')"><u>U</u></button><button onclick="EDS['${k}']?.fmt('ul')">•</button><button onclick="EDS['${k}']?.fmt('undo')">↶</button><button onclick="EDS['${k}']?.fmt('redo')">↷</button><span class="mut" style="margin:0 2px">Highlight</span>${HL.map(c=>`<button class="sw" title="Highlight" style="background:${c}" onclick="EDS['${k}']?.fmt('hl','${c}')"></button>`).join("")}<button onclick="EDS['${k}']?.fmt('hl',false)" title="Remove highlight">✕</button><span style="flex:1"></span><button onclick="fsz(-1)">A−</button><button onclick="fsz(1)">A+</button></div>`;
 
 /* ---------- router & nav ---------- */
 const cur=()=>P.find(x=>x.id==CUR);
@@ -239,70 +260,72 @@ function togCalm(){CALM=!CALM;localStorage.calm=CALM?"1":"0";window.redrawBg&&re
 
 /* ---------- HOME ---------- */
 function home(){CUR=null;document.body.dataset.page="";
- const n=P.length,d=P.filter(p=>p.submitted).length,pc=n?Math.round(d/n*100):0,steps=P.reduce((a,x)=>a+x.checklist.length,0),tk=P.reduce((a,x)=>a+x.checklist.filter(y=>y.done).length,0);
- const schools=U.filter(u=>u.name!="Common App"),ca=U.find(u=>u.name=="Common App"),caP=ca&&P.filter(p=>p.university_id==ca.id);
- const next=U.filter(u=>u.deadline).map(u=>({u,dl:dleft(u.deadline)})).filter(x=>x.dl>=0).sort((a,b)=>a.dl-b.dl)[0];
- $("#app").innerHTML=`<section class="hero"><div class="eyebrow">Application Hub</div><h1 class="big">${pc==100?"Everything submitted.":`<span class="num">${pc}%</span> submitted`}</h1>
- <p class="mut" style="max-width:640px">${d} of ${n} essays submitted · ${tk} of ${steps} checklist steps${next?` · next deadline: ${esc(next.u.name)} in ${next.dl} days`:""}</p><div class="bar" style="max-width:640px"><i style="width:${pc}%"></i></div></section>
- <h2>Schools</h2><div class="grid g3">${schools.map(schoolCard).join("")}</div>
- ${ca?`<h2>Shared application</h2><div class="grid g3">${schoolCard(ca,true)}</div>`:""}
- <h2>Pick a topic to write</h2><p class="mut" style="margin:-6px 0 14px;max-width:620px">Each topic gathers prompts from different schools that ask for the same kind of story. Write one strong draft, then adapt it.</p>
- <div class="grid g4">${T.map(topicCard).join("")}</div>
- <h2>Where schools overlap</h2><div class="glass"><p class="mut" style="margin:0">Seven circles, one per school. Each topic bubble sits only where its schools overlap. The Common App is separate because it goes to every US school.</p>${venn()}</div>
- <div class="glass" style="margin-top:16px;overflow:auto"><h3>Schools × topics</h3>${matrix()}</div>`}
-function schoolCard(u,shared){const ps=P.filter(p=>p.university_id==u.id),dn=ps.filter(p=>p.submitted).length,all=ps.length&&dn==ps.length,dl=dleft(u.deadline);
- return `<div class="glass"><div class="row sp"><h3 style="margin:0;font-size:17px">${esc(u.name)}</h3>${all?'<span class="pill done">✓ complete</span>':`<span class="mut">${dn}/${ps.length}</span>`}</div>
- <div class="mut" style="margin:4px 0 8px">${u.deadline?`Due ${u.deadline} · <span class="${dl<=14&&dl>=0?"soon":""}">${dl<0?"passed":dl+" days left"}</span>`:esc(u.round||"No deadline")}${u.deadline&&u.round?`<br>${esc(u.round)}`:""}</div><div class="bar" style="margin-bottom:8px"><i style="width:${ps.length?dn/ps.length*100:0}%"></i></div>
- ${ps.map(p=>`<div class="li" onclick="openP('${p.id}')"><span class="tick ${p.submitted?"y":""}">${p.submitted?"✓":""}</span><span style="${p.submitted?"color:var(--mut);text-decoration:line-through":""}">${esc(p.title.replace(/^[^:]+:\s*/,""))}${p.optional?' <span class="mut">(optional)</span>':""}</span></div>`).join("")}
- ${u.name=="UCAS (UK)"?`<div style="margin-top:10px"><button class="btn sm" onclick="location.hash='#/ucas/all'">Open all 3 questions together</button></div>`:""}</div>`}
+ $("#app").innerHTML=`<section class="hero" id="h_hero"></section>
+ <div class="hgrid"><div class="glass hv" id="h_venn"></div><div class="hside"><div class="glass"><div class="row sp"><h3 style="margin:0">About me</h3><span class="mut">shared · saves live</span></div>${tbHTML("about")}<div id="aboutHome" class="aboutHome"></div></div><div class="glass" id="h_schools"></div></div></div>
+ <h2>Pick a topic to write</h2><div class="grid g4s" id="h_topics"></div>`;
+ homeParts();
+ mkEditor($("#aboutHome"),{key:"about:"+WS,html:AB,ph:"Write everything about you: family, places, stories, achievements, quirks…",dark:true,onHTML:async h=>{AB=h;await sb.from("workspaces").update({about:h}).eq("id",WS)}}).then(ed=>{if(route().v=="home")EDS.about=ed;else ed.destroy&&ed.destroy()})}
+function homeParts(){if(!$("#h_hero"))return;
+ const n=P.length,d=P.filter(p=>p.submitted).length,pc=n?Math.round(d/n*100):0;
+ const nx=U.filter(u=>u.deadline).map(u=>({u,dl:dleft(u.deadline)})).filter(x=>x.dl>=0).sort((a,b)=>a.dl-b.dl).slice(0,3);
+ $("#h_hero").innerHTML=`<div class="row" style="align-items:flex-end;gap:30px"><div style="flex:1;min-width:280px"><div class="eyebrow">Application Studio</div><h1 class="big">${pc==100?"Everything submitted.":`<span class="num">${pc}%</span> submitted`}</h1><div class="bar" style="max-width:560px"><i style="width:${pc}%"></i></div><p class="mut" style="margin:8px 0 0">${d} of ${n} essays${pc==100?` · <a href="#" onclick="mega();return false">celebrate again 🎉</a>`:""}</p></div>
+ <div class="glass" style="min-width:260px"><h3>Next deadlines</h3>${nx.map(x=>`<div class="row sp" style="padding:3px 0;font-size:13.5px"><span>${esc(x.u.name)}</span><span class="${x.dl<=14?"soon":"mut"}">${x.dl} days</span></div>`).join("")||'<span class="mut">None coming up</span>'}</div></div>`;
+ $("#h_venn").innerHTML=venn();
+ const schools=U.filter(u=>u.name!="Common App"),ca=U.find(u=>u.name=="Common App");
+ const row=u=>{const ps=P.filter(p=>p.university_id==u.id),dn=ps.filter(p=>p.submitted).length,all=ps.length&&dn==ps.length,dl=dleft(u.deadline);
+  return `<details class="srow"><summary><span class="tick ${all?"y":""}">${all?"✓":""}</span><span class="grow" style="${all?"color:var(--mut)":""}">${esc(u.name)}</span><span class="mut">${dn}/${ps.length}</span><span class="mut" style="width:62px;text-align:right">${dl==null?"":dl<0?"passed":`<span class="${dl<=14?"soon":""}">${dl}d</span>`}</span></summary><div class="bar" style="margin:4px 0 6px"><i style="width:${ps.length?dn/ps.length*100:0}%"></i></div>${u.deadline?`<div class="mut" style="margin-bottom:4px">Due ${u.deadline}${u.round?" · "+esc(u.round):""}</div>`:""}${ps.map(p=>`<div class="li" onclick="openP('${p.id}')"><span class="tick ${p.submitted?"y":""}">${p.submitted?"✓":""}</span><span style="${p.submitted?"color:var(--mut)":""}">${esc(p.title.replace(/^[^:]+:\s*/,""))}${p.optional?" (optional)":""}</span></div>`).join("")}${u.name=="UCAS (UK)"?`<button class="btn sm" style="margin-top:6px" onclick="location.hash='#/ucas/all'">All 3 questions together</button>`:""}</details>`};
+ $("#h_schools").innerHTML=`<h3>Schools</h3>${schools.map(row).join("")}${ca?`<div class="divider"></div><div class="mut" style="margin-bottom:2px">Shared application</div>${row(ca)}`:""}`;
+ $("#h_topics").innerHTML=T.map(topicCard).join("")}
 function topicCard(t){const ps=P.filter(p=>p.topic_id==t.id),dn=ps.filter(p=>p.submitted).length,info=TI(t.name),first=ps.find(p=>!p.submitted)||ps[0];
- return `<div class="glass tcard" style="--c:${t.color}" onclick="openP('${first?.id}')"><div class="row sp"><span class="ico">${info.icon||"📝"}</span><span class="pill ${dn==ps.length&&ps.length?"done":""}">${dn}/${ps.length}</span></div><h3 style="margin-top:8px;font-size:17px">${esc(t.name)}</h3><p class="mut" style="margin:0 0 10px">${esc(info.desc||"")}</p>
- <div class="row" style="gap:6px">${ps.map(p=>`<a class="pill ${p.submitted?"done":""}" href="#" onclick="event.stopPropagation();openP('${p.id}');return false">${p.submitted?"✓ ":""}${esc(uni(p.university_id).name)}${p.optional?"*":""}</a>`).join("")}</div></div>`}
-function matrix(){const us=U.filter(u=>u.name!="Common App");return `<table class="mx"><tr><th>Topic</th>${us.map(u=>`<th>${esc(u.name)}</th>`).join("")}</tr>${T.map(t=>`<tr><td><span style="color:${t.color}">●</span> ${esc(t.name)}</td>${us.map(u=>{const ps=P.filter(p=>p.topic_id==t.id&&p.university_id==u.id);return `<td>${ps.map(p=>`<span class="dot" style="background:${p.submitted?"#1fb87a":t.color}" title="${esc(p.title)}" onclick="openP('${p.id}')">${p.submitted?"✓":""}</span>`).join(" ")||'<span class="mut">·</span>'}</td>`}).join("")}</tr>`).join("")}</table><p class="mut">* optional on the school's own application. Green = submitted.</p>`}
+ return `<div class="glass tcard sm" style="--c:${t.color}" title="${esc(info.desc||"")}" onclick="openP('${first?.id}')"><div class="row sp"><span class="ico">${info.icon||"📝"}</span><span class="pill ${dn==ps.length&&ps.length?"done":""}">${dn}/${ps.length}</span></div><h3>${esc(t.name)}</h3><div class="row" style="gap:5px">${ps.map(p=>`<a class="pill ${p.submitted?"done":""}" href="#" onclick="event.stopPropagation();openP('${p.id}');return false">${p.submitted?"✓ ":""}${esc(uni(p.university_id).name)}${p.optional?"*":""}</a>`).join("")}</div></div>`}
 function venn(){const names=Object.keys(VL.circles);const have=names.filter(n=>U.some(u=>u.name==n));if(have.length<2)return"";
- const svg=`<svg viewBox="-30 40 800 580" style="max-width:900px;width:100%;margin:12px auto 0;display:block">
+ const svg=`<svg viewBox="-30 40 800 580" style="width:100%;margin:0 auto;display:block">
  ${have.map((n,i)=>{const c=VL.circles[n];return `<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="${COLORS[i]}" fill-opacity=".12" stroke="${COLORS[i]}" stroke-width="1.6"/>`}).join("")}
  ${have.map((n,i)=>{const l=VL.labels[n];return `<text x="${l[0]}" y="${l[1]}" text-anchor="middle" font-size="15" font-weight="600" fill="${COLORS[i]}" stroke="#070615" stroke-width="4" paint-order="stroke">${esc(n)}</text>`}).join("")}
- ${T.filter(t=>VL.bubbles[t.name]).map(t=>{const b=VL.bubbles[t.name],on=region==t.id,info=TI(t.name),ps=P.filter(p=>p.topic_id==t.id),done=ps.length&&ps.every(p=>p.submitted);return `<g class="reg" onclick="region='${t.id}';home()"><title>${esc(t.name)}</title><circle cx="${b[0]}" cy="${b[1]}" r="${on?22:19}" fill="${t.color}" stroke="${done?"#4be3a8":"#fff"}" stroke-width="${on?4:1.6}"/><text x="${b[0]}" y="${b[1]+6}" text-anchor="middle" font-size="17">${info.icon||"📝"}</text><text x="${b[0]}" y="${b[1]+35}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff" stroke="#070615" stroke-width="3.5" paint-order="stroke">${esc(t.name.split(" ").slice(0,2).join(" "))}</text></g>`}).join("")}</svg>`;
- let det='<p class="mut" style="text-align:center;margin:6px 0 0">Tap a bubble to see which schools share that topic.</p>';
- if(region){const t=T.find(x=>x.id==region);if(t){const ps=P.filter(p=>p.topic_id==t.id);det=`<div class="note" style="background:rgba(169,139,255,.12);border-color:rgba(169,139,255,.4)"><b style="color:${t.color}">${esc(t.name)}</b> is asked by ${new Set(ps.map(p=>p.university_id)).size} school(s):<br>${ps.map(p=>`<a href="#" onclick="openP('${p.id}');return false" class="pill ${p.submitted?"done":""}" style="margin:4px 4px 0 0">${p.submitted?"✓ ":""}${esc(uni(p.university_id).name)}</a>`).join("")}</div>`}}
+ ${T.filter(t=>VL.bubbles[t.name]).map(t=>{const b=VL.bubbles[t.name],on=region==t.id,info=TI(t.name),ps=P.filter(p=>p.topic_id==t.id),done=ps.length&&ps.every(p=>p.submitted);return `<g class="reg" onclick="region='${t.id}';homeParts()"><title>${esc(t.name)}</title><circle cx="${b[0]}" cy="${b[1]}" r="${on?22:19}" fill="${t.color}" stroke="${done?"#4be3a8":"#fff"}" stroke-width="${on?4:1.6}"/><text x="${b[0]}" y="${b[1]+6}" text-anchor="middle" font-size="17">${info.icon||"📝"}</text><text x="${b[0]}" y="${b[1]+35}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff" stroke="#070615" stroke-width="3.5" paint-order="stroke">${esc(t.name.split(" ").slice(0,2).join(" "))}</text></g>`}).join("")}</svg>`;
+ let det='<p class="mut" style="text-align:center;margin:4px 0 0">Each bubble is a topic, placed only where its schools overlap. Tap one for details.</p>';
+ if(region){const t=T.find(x=>x.id==region);if(t){const ps=P.filter(p=>p.topic_id==t.id);det=`<div class="note" style="background:rgba(169,139,255,.12);border-color:rgba(169,139,255,.4);margin-top:8px"><b style="color:${t.color}">${esc(t.name)}</b> is asked by ${new Set(ps.map(p=>p.university_id)).size} school(s):<br>${ps.map(p=>`<a href="#" onclick="openP('${p.id}');return false" class="pill ${p.submitted?"done":""}" style="margin:4px 4px 0 0">${p.submitted?"✓ ":""}${esc(uni(p.university_id).name)}</a>`).join("")}</div>`}}
  return svg+det}
 
 /* ---------- ESSAY PAGE ---------- */
-const PANELS=[["main","Writing"],["ex","Example"],["ideas","Ideas"],["about","About me"],["ref","Reference"],["com","Comments"],["tips","Checklist & tips"],["vers","Versions"],["sent","Sentences"]];
-let MNT={};
-function headHTML(p){const u=uni(p.university_id);return `<div class="qcard" style="--c:${(T.find(x=>x.id==p.topic_id)||{}).color||"#a98bff"}"><div class="row sp"><b style="font-weight:500">${esc(u.name)} · ${esc(p.title.replace(/^[^:]+:\s*/,""))}</b><div class="row"><span class="pill">${lim(p)}</span>${p.shared_limit?`<span class="pill">4,000 characters shared</span>`:""}${u.deadline?`<span class="pill">Due ${u.deadline}</span>`:""}${p.optional?'<span class="pill">optional at school</span>':""}</div></div>
- <p>${esc(p.question)}</p><div class="mut">In short: ${esc(p.summary||"")}</div><div class="mut" style="margin-top:6px"><span id="pres"></span>${p.updated_by?`Last edited by ${esc(p.updated_by)}${p.updated_at?" · "+new Date(p.updated_at).toLocaleString():""}`:""}</div></div>`}
+const PANELS=[["ex","💬","Example"],["ideas","💡","Ideas"],["about","🙂","About me"],["ref","📄","Reference"],["com","🗨️","Comments"],["tips","📌","Do's & don'ts"],["vers","🕘","Versions"],["sent","📏","Sentences"]];
+let MNT={},PFULL=false;
+function headHTML(p){const u=uni(p.university_id),c=(T.find(x=>x.id==p.topic_id)||{}).color||"#a98bff";return `<div class="pstrip" style="--c:${c}"><div class="row sp"><b style="font-weight:500">${esc(u.name)} · ${esc(p.title.replace(/^[^:]+:\s*/,""))}</b><div class="row"><span class="pill">${lim(p)}</span>${u.deadline?`<span class="pill">Due ${u.deadline}</span>`:""}${p.optional?'<span class="pill">optional</span>':""}</div></div>
+ <div class="ptxt ${PFULL?"":"clamp"}">${esc(p.question)}</div><div class="row sp"><a href="#" class="mut" onclick="togPrompt();return false">${PFULL?"Hide full prompt":"Show full prompt"}</a><span class="mut"><span id="pres"></span>${p.updated_by?`edited by ${esc(p.updated_by)}${p.updated_at?" · "+new Date(p.updated_at).toLocaleString():""}`:""}</span></div></div>`}
+function togPrompt(){PFULL=!PFULL;refreshHead()}
 function refreshHead(){const p=cur();if(p&&$("#headbox"))$("#headbox").innerHTML=headHTML(p)}
 async function essayPage(r){
  const p=P.find(x=>x.id==r.p);if(!p){location.hash="";return}
  CUR=p.id;MNT={};document.body.dataset.page="write";
- const t=T.find(x=>x.id==p.topic_id),info=t?TI(t.name):{icon:"✍️",angle:"Your main essay, sent to every US school on your list."},sibs=t?P.filter(x=>x.topic_id==t.id):[];
- DR=[];COM=[];
+ const t=T.find(x=>x.id==p.topic_id),info=t?TI(t.name):{icon:"✍️"},sibs=t?P.filter(x=>x.topic_id==t.id):[];DR=[];COM=[];
  $("#app").innerHTML=`<a class="back" href="#" onclick="location.hash='';return false">← Home</a>
- <div class="eh"><span class="ico">${info.icon}</span><div><h1 class="big" style="font-size:clamp(28px,4.5vw,52px);margin:0;color:${t?t.color:"#fff"}">${esc(t?t.name:"Common App essay")}</h1><div class="mut">${esc(info.angle||"")}</div></div></div>
- ${sibs.length>1?`<div class="row tabsrow" style="margin:10px 0"><span class="mut">School</span>${sibs.map(x=>`<span class="pill ${x.id==p.id?"on":""} ${x.submitted?"done":""}" onclick="openP('${x.id}')">${x.submitted?"✓ ":""}${esc(uni(x.university_id).name)}${x.optional?"*":""}</span>`).join("")}</div>`:""}
- ${isCA(p)?`<div class="grid" style="margin:12px 0">${CAP.map((c,i)=>`<div class="cardsel ${p.pick_group==String(i+1)?"on":""}" onclick="pickCA(${i+1})"><b>${i+1}.</b> ${esc(c)}</div>`).join("")}</div>`:""}
+ <div class="eh"><span class="ico">${info.icon}</span><h1 class="big" style="font-size:clamp(26px,3.6vw,44px);margin:0;color:${t?t.color:"#fff"}">${esc(t?t.name:"Common App essay")}</h1>
+ ${sibs.length>1?`<div class="row tabsrow" style="margin-left:18px">${sibs.map(x=>`<span class="pill ${x.id==p.id?"on":""} ${x.submitted?"done":""}" onclick="openP('${x.id}')">${x.submitted?"✓ ":""}${esc(uni(x.university_id).name)}${x.optional?"*":""}</span>`).join("")}</div>`:""}</div>
+ ${isCA(p)?`<div class="grid" style="margin:10px 0">${CAP.map((c,i)=>`<div class="cardsel ${p.pick_group==String(i+1)?"on":""}" onclick="pickCA(${i+1})"><b>${i+1}.</b> ${esc(c)}</div>`).join("")}</div>`:""}
  <div id="headbox">${headHTML(p)}</div>
- <div class="row pbar" id="pbar">${PANELS.map(([k,l])=>`<button class="btn sm" id="tg_${k}" onclick="togP('${k}')">${l}</button>`).join("")}<span class="grow"></span><button class="btn sm" id="tg_brain" onclick="togBrain()">💡 Brainstorm mode</button><button class="btn sm" id="tg_cnt" onclick="togCount()"></button><button class="btn sm" onclick="document.body.classList.add('focus');toast('Focus mode - press Esc to exit')">Focus</button></div>
- <div class="panels" id="panels">${PANELS.map(([k,l])=>`<div class="pn ${k=="main"?"main":""} hidden" id="pn_${k}"><h4>${l}<button onclick="togP('${k}')">×</button></h4><div id="pnb_${k}"></div></div>`).join("")}</div>`;
+ <div class="wlay" id="wlay"><div class="wmain" id="wmain"><div id="pnb_main"></div></div>
+ <div class="wside" id="wside">${PANELS.map(([k,i,l])=>`<div class="pn hidden" id="pn_${k}"><h4>${l}<button onclick="togP('${k}')">×</button></h4><div id="pnb_${k}"></div></div>`).join("")}</div>
+ <div class="dock">${PANELS.map(([k,i,l])=>`<button id="dk_${k}" onclick="togP('${k}')" title="${l}"><span>${i}</span><small>${l.replace("Do's & don'ts","Tips")}</small></button>`).join("")}<hr><button id="dk_brain" onclick="togBrain()" title="Brainstorm mode"><span>🧠</span><small>Brainstorm</small></button><button id="dk_cnt" onclick="togCount()" title="Show or hide counters"><span>👁</span><small>Counter</small></button><button onclick="document.body.classList.add('focus');toast('Focus mode - press Esc to exit')" title="Focus"><span>⛶</span><small>Focus</small></button></div></div>`;
  await Promise.all([run(sb.from("drafts").select("*").eq("prompt_id",p.id).order("created_at",{ascending:false})).then(d=>DR=d),run(sb.from("comments").select("*").eq("prompt_id",p.id).order("created_at")).then(c=>COM=c)]);
- if(CUR!=p.id||!$("#panels"))return;applyPanels()}
+ if(CUR!=p.id||!$("#wlay"))return;applyPanels()}
 async function pickCA(i){const p=cur();p.pick_group=String(i);p.question=CAP[i-1];await run(sb.from("prompts").update({pick_group:p.pick_group,question:p.question}).eq("id",p.id));$$(".cardsel").forEach((e,j)=>e.classList.toggle("on",j==i-1));refreshHead()}
-const vis=k=>BRAIN?(k=="main"?false:(k=="ideas"||k=="about"||PS[k]&&["ref","com","ex","tips","vers"].includes(k))):!!PS[k];
-function applyPanels(){const p=cur();if(!p)return;PANELS.forEach(([k])=>{const v=vis(k);$("#pn_"+k).classList.toggle("hidden",!v);$("#tg_"+k)?.classList.toggle("on",v);if(v&&!MNT[k]){MNT[k]=1;mountP(k,p)}});
- $("#tg_brain").classList.toggle("on",BRAIN);$("#tg_cnt").textContent=HIDEC?"Show counters":"Hide counters";clearInterval(sentT);if(vis("sent"))sentT=setInterval(renderSent,2500)}
-function togP(k){PS[k]=!PS[k];localStorage.ps=JSON.stringify(PS);if(BRAIN&&k=="main")BRAIN=false;applyPanels()}
-function togBrain(){BRAIN=!BRAIN;applyPanels();toast(BRAIN?"Brainstorm mode: Ideas + About me. Reference, comments and the example can stay open.":"Back to writing")}
-function togCount(){HIDEC=!HIDEC;localStorage.hidec=HIDEC?"1":"0";document.body.classList.toggle("hide-counts",HIDEC);$("#tg_cnt")&&($("#tg_cnt").textContent=HIDEC?"Show counters":"Hide counters")}
+const vis=k=>BRAIN?(k=="ideas"||k=="about"||!!PS[k]):!!PS[k];
+function applyPanels(){const p=cur();if(!p||!$("#wlay"))return;
+ $("#wlay").classList.toggle("brain",BRAIN);$("#wmain").classList.toggle("hidden",BRAIN);if(!BRAIN&&!MNT.main){MNT.main=1;mountP("main",p)}
+ let any=false;PANELS.forEach(([k])=>{const v=vis(k);any=any||v;$("#pn_"+k).classList.toggle("hidden",!v);$("#dk_"+k)?.classList.toggle("on",v);if(v&&!MNT[k]){MNT[k]=1;mountP(k,p)}});
+ $("#dk_brain").classList.toggle("on",BRAIN);$("#wside").classList.toggle("empty",!any);$("#dk_cnt").classList.toggle("on",!HIDEC);
+ clearInterval(sentT);if(vis("sent"))sentT=setInterval(renderSent,2500)}
+function togP(k){PS[k]=!PS[k];localStorage.ps2=JSON.stringify(PS);applyPanels()}
+function togBrain(){BRAIN=!BRAIN;applyPanels();toast(BRAIN?"Brainstorm mode: Ideas and About me. Reference, comments and the example can stay open.":"Back to writing")}
+function togCount(){HIDEC=!HIDEC;localStorage.hidec=HIDEC?"1":"0";document.body.classList.toggle("hide-counts",HIDEC);$("#dk_cnt")?.classList.toggle("on",!HIDEC)}
 async function mountP(k,p){
  if(k=="main")await mountBlock($("#pnb_main"),p,"main");
  else if(k=="ideas"){$("#pnb_ideas").innerHTML=tbHTML("ideas")+'<div id="ideaed"></div><div class="mut" style="margin-top:6px">Rough thoughts for this essay. Shared and saved live.</div>';EDS.ideas=await mkEditor($("#ideaed"),{key:"ideas:"+p.id,html:p.ideas||"",ph:"Dump ideas, memories, phrases, half-sentences…",dark:true,onHTML:async h=>{p.ideas=h;await sb.from("prompts").update({ideas:h}).eq("id",p.id)}})}
- else if(k=="about"){$("#pnb_about").innerHTML=tbHTML("about")+'<div id="abouted"></div><div class="mut" style="margin-top:6px">Everything about you, in one place. Shared across all essays.</div>';EDS.about=await mkEditor($("#abouted"),{key:"about:"+WS,html:AB,ph:"Write everything about you: family, places, stories, achievements, quirks…",dark:true,onHTML:async h=>{AB=h;await sb.from("workspaces").update({about:h}).eq("id",WS)}})}
+ else if(k=="about"){$("#pnb_about").innerHTML=tbHTML("about")+'<div id="abouted"></div><div class="mut" style="margin-top:6px">Everything about you, shared across all essays.</div>';EDS.about=await mkEditor($("#abouted"),{key:"about:"+WS,html:AB,ph:"Write everything about you…",dark:true,onHTML:async h=>{AB=h;await sb.from("workspaces").update({about:h}).eq("id",WS)}})}
  else if(k=="ex"){const n=p.example?p.example.trim().split(/\s+/).length:0;$("#pnb_ex").innerHTML=p.example?`<div class="sample">${esc(p.example)}</div><p class="mut">${n} words${p.max_limit&&p.unit=="words"&&n>p.max_limit?` · <span class="bad">over this prompt's ${p.max_limit}-word limit</span>`:""}. Inspiration only - keep your own voice.</p>`:'<p class="mut">No sample essay is available for this prompt.</p>'}
  else if(k=="ref")refPanel();else if(k=="com")renderComments();else if(k=="tips")renderTips();else if(k=="vers")renderVers();else if(k=="sent")renderSent()}
 async function mountBlock(host,p,key){
- host.innerHTML=tbHTML(key)+`<div class="paper"><div id="eh_${key}" style="--fs:${fs}px"></div></div><div class="meter"><div class="mring" id="mr_${key}"><div id="mrt_${key}"></div></div><div class="grow"><div class="cnt" id="cn_${key}"></div><div class="mut" id="sv_${key}">Saved ✓</div><div class="mut sel" id="sel_${key}"></div></div><span class="row" id="act_${key}"></span><button class="btn sm" onclick="fsz(-1,'${key}')">A−</button><button class="btn sm" onclick="fsz(1,'${key}')">A+</button></div>`;
+ host.innerHTML=tbHTML(key)+`<div class="paper"><div id="eh_${key}" style="--fs:${fs}px"></div></div><div class="meter"><div class="mring" id="mr_${key}"><div id="mrt_${key}"></div></div><div class="grow"><div class="cnt" id="cn_${key}"></div><div class="mut" id="sv_${key}">Saved ✓</div><div class="mut sel" id="sel_${key}"></div></div><span class="row" id="act_${key}"></span></div>`;
  const ed=await mkEditor($("#eh_"+key),{key:"main:"+p.id,html:p.content,ph:"Start writing here… everything saves automatically.",readOnly:p.submitted,
   onChange:h=>{p.content=h;updAll();$("#sv_"+key)&&($("#sv_"+key).textContent="Saving…")},
   onHTML:async h=>{p.content=h;p.updated_by=me();p.updated_at=new Date().toISOString();const{error}=await sb.from("prompts").update({content:h,updated_by:p.updated_by,updated_at:p.updated_at}).eq("id",p.id);$("#sv_"+key)&&($("#sv_"+key).textContent=error?"Not saved ⚠":"Saved ✓")},
@@ -316,28 +339,24 @@ function updCnt(key,p){const c=$("#cn_"+key);if(!c)return;const n=n_(p),max=p.ma
  c.innerHTML=`<b class="${cls}">${n}${max?" / "+max:""} ${uw(p)}</b> <span class="mut">${p.unit=="chars"?wc(p.content)+" words":cc(p.content)+" characters"}${min?" · min "+min:""}</span>${p.shared_limit?`<div class="${ucTotal()>p.shared_limit?"bad":"mut"}">All 3 UCAS questions: ${ucTotal()} / ${p.shared_limit} characters</div>`:""}${pr?`<div class="${cls}" style="font-size:12.5px">${pr}</div>`:""}`;
  const f=max?Math.min(100,n/max*100):p.shared_limit?Math.min(100,ucTotal()/p.shared_limit*100):Math.min(100,n/(min||1)*100),col=over?"#ff6b8b":min&&n<min?"#ffc86b":"#4be3a8";
  $("#mr_"+key).style.background=`conic-gradient(${col} ${f*3.6}deg,rgba(255,255,255,.14) 0)`;$("#mrt_"+key).textContent=Math.round(f)+"%";const t=$("#uctot");if(t)t.innerHTML=`${ucTotal()} / 4000 characters`}
-function updAct(key,p){const a=$("#act_"+key);if(!a)return;a.innerHTML=p.submitted?`<span class="pill done">✓ Submitted</span><button class="btn sm" onclick="unsubmit('${p.id}')">Re-open</button>`:`<button class="btn sm" onclick="saveVersion('','${p.id}')">💾 Save version</button><button class="btn solid sm" onclick="submitP('${p.id}')">Submit</button>`}
+function updAct(key,p){const a=$("#act_"+key);if(!a)return;a.innerHTML=p.submitted?`<span class="pill done">✓ Submitted</span><button class="btn sm" onclick="unsubmit('${p.id}')">Re-open</button>`:`<button class="btn sm" onclick="saveVersion('',this)">💾 Save version</button><button class="btn solid sm" onclick="submitP('${p.id}')">Submit</button>`}
 async function submitP(id){const p=P.find(x=>x.id==id);const pr=problem(p);if(pr)return toast(pr);
  await run(sb.from("prompts").update({submitted:true,submitted_at:new Date().toISOString(),content:p.content,updated_by:me()}).eq("id",p.id));p.submitted=true;
  await sb.from("drafts").insert({workspace_id:WS,user_id:user.id,prompt_id:p.id,content:p.content,word_count:wc(p.content),label:"submitted"});
  for(const k in EDS)if(EDS[k].p?.id==p.id){EDS[k].setReadOnly(true);updAct(k,p)}
- const dn=P.filter(x=>x.submitted).length,all=P.filter(x=>x.university_id==p.university_id).every(x=>x.submitted);
+ if(P.every(x=>x.submitted)){mega();return}const dn=P.filter(x=>x.submitted).length,all=P.filter(x=>x.university_id==p.university_id).every(x=>x.submitted);
  $("#mt").textContent=all?`${uni(p.university_id).name} is done`:"Essay submitted";$("#mmsg").textContent=all?`Every ${uni(p.university_id).name} essay is submitted. ${dn} of ${P.length} in total.`:`${dn} of ${P.length} essays submitted.`;$("#modal").classList.add("show");confetti()}
 async function unsubmit(id){const p=P.find(x=>x.id==id);await run(sb.from("prompts").update({submitted:false,submitted_at:null}).eq("id",id));p.submitted=false;for(const k in EDS)if(EDS[k].p?.id==id){EDS[k].setReadOnly(false);updAct(k,p)}}
 
 /* ---------- side panels ---------- */
-function renderTips(){const p=cur(),b=$("#pnb_tips");if(!b||!p)return;const u=uni(p.university_id),pc=pct(p);
- b.innerHTML=`<div class="row sp"><b style="font-weight:500">${pc}% of steps</b><span class="mut">${p.checklist.filter(c=>c.done).length}/${p.checklist.length}</span></div><div class="bar" style="margin:6px 0 10px"><i style="width:${pc}%"></i></div>${p.checklist.map((c,i)=>`<div class="chk ${c.done?"d":""}"><input type="checkbox" ${c.done?"checked":""} onchange="tick(${i},this.checked)"><span>${esc(c.t)}</span><button class="x" onclick="rmItem('checklist',${i})">×</button></div>`).join("")}
- <div class="row" style="margin:10px 0 16px"><input id="ni" placeholder="Add a step" style="flex:1;min-width:0" onkeydown="if(event.key=='Enter')addItem()"><button class="btn sm" onclick="addItem()">Add</button></div>
- ${(p.notes||[]).map(n=>`<div class="note">${esc(n)}</div>`).join("")}${u.majors?`<div class="note">Intended major at ${esc(u.name)}: <b>${esc(u.majors)}</b></div>`:""}${u.notes?`<details><summary class="mut" style="cursor:pointer">About ${esc(u.name)}</summary><p class="mut">${esc(u.notes)}</p></details>`:""}
+function renderTips(){const p=cur(),b=$("#pnb_tips");if(!b||!p)return;const u=uni(p.university_id);
+ b.innerHTML=`${(p.notes||[]).map(n=>`<div class="note">${esc(n)}</div>`).join("")}${u.majors?`<div class="note">Intended major at ${esc(u.name)}: <b>${esc(u.majors)}</b></div>`:""}${u.notes?`<details><summary class="mut" style="cursor:pointer">About ${esc(u.name)}</summary><p class="mut">${esc(u.notes)}</p></details>`:""}
  <h3>✅ Do's</h3><ul class="l do">${p.dos.map((x,i)=>`<li>${esc(x)} <a href="#" class="mut" onclick="rmItem('dos',${i});return false">×</a></li>`).join("")}</ul><div class="row"><input id="nd" placeholder="Add a do" style="flex:1;min-width:0"><button class="btn sm" onclick="addDD('dos','nd')">Add</button></div>
  <h3 style="margin-top:14px">❌ Don'ts</h3><ul class="l dont">${p.donts.map((x,i)=>`<li>${esc(x)} <a href="#" class="mut" onclick="rmItem('donts',${i});return false">×</a></li>`).join("")}</ul><div class="row"><input id="nn" placeholder="Add a don't" style="flex:1;min-width:0"><button class="btn sm" onclick="addDD('donts','nn')">Add</button></div>`}
-async function tick(i,v){const p=cur();p.checklist[i].done=v;await run(sb.from("prompts").update({checklist:p.checklist}).eq("id",p.id));renderTips()}
-async function addItem(){const v=$("#ni").value.trim();if(!v)return;const p=cur();p.checklist.push({t:v,done:false});await run(sb.from("prompts").update({checklist:p.checklist}).eq("id",p.id));renderTips()}
 async function addDD(k,id){const v=$("#"+id).value.trim();if(!v)return;const p=cur();p[k].push(v);await run(sb.from("prompts").update({[k]:p[k]}).eq("id",p.id));renderTips()}
 async function rmItem(k,i){const p=cur();p[k].splice(i,1);await run(sb.from("prompts").update({[k]:p[k]}).eq("id",p.id));renderTips()}
-function mainHTML(p){for(const k in EDS)if(EDS[k].p?.id==p.id)return EDS[k].getHTML();return p.content}
-async function saveVersion(label,pid){const p=pid?P.find(x=>x.id==pid):cur();const r=await run(sb.from("drafts").insert({workspace_id:WS,user_id:user.id,prompt_id:p.id,content:mainHTML(p),word_count:wc(mainHTML(p)),label:label||null}).select());if(p.id==CUR&&!DR.some(x=>x.id==r[0].id))DR.unshift(r[0]);toast("Version saved");renderVers();refPanelOptions()}
+function mainHTML(p){return EDS.main?EDS.main.getHTML():p.content}
+async function saveVersion(label){const p=cur();const r=await run(sb.from("drafts").insert({workspace_id:WS,user_id:user.id,prompt_id:p.id,content:mainHTML(p),word_count:wc(mainHTML(p)),label:label||null}).select());if(!DR.some(x=>x.id==r[0].id))DR.unshift(r[0]);toast("Version saved");renderVers();refPanelOptions()}
 function renderVers(){const b=$("#pnb_vers");if(!b)return;b.innerHTML=`<button class="btn sm" onclick="saveVersion('')">💾 Save a version now</button><p class="mut">Versions are separate snapshots. Open one in Reference to read or edit from it, or restore it to the main text.</p>${DR.map(x=>`<div class="cm"><b style="font-weight:500">${new Date(x.created_at).toLocaleString()}</b> · ${x.word_count} words ${x.label?`<span class="pill">${esc(x.label)}</span>`:""}<div class="mut" style="margin:4px 0">${esc(plain(x.content).slice(0,110))}…</div><button class="btn sm" onclick="openRef('d:${x.id}')">Open in reference</button> <button class="btn sm" onclick="restoreV('${x.id}')">Restore to main</button> <button class="btn sm red" onclick="delV('${x.id}')">Delete</button></div>`).join("")||'<p class="mut">No versions yet.</p>'}`}
 async function restoreV(id){const d=DR.find(x=>x.id==id);loadIntoMain(d.content)}
 async function delV(id){await run(sb.from("drafts").delete().eq("id",id));DR=DR.filter(x=>x.id!=id);renderVers();refPanelOptions()}
@@ -347,11 +366,11 @@ function refOptions(){const p=cur(),sib=P.filter(x=>x.id!=p.id&&x.topic_id&&x.to
 function refPanel(){const b=$("#pnb_ref");b.innerHTML=`<select id="refsel" style="width:100%" onchange="openRef(this.value)">${refOptions()}</select><div class="tb" style="margin-top:8px"><button onclick="rf('bold')"><b>B</b></button><button onclick="rf('italic')"><i>I</i></button><button onclick="rf('underline')"><u>U</u></button>${HL.map(c=>`<button class="sw" style="background:${c}" onclick="rf('hiliteColor','${c}')"></button>`).join("")}</div><div id="refed" class="refed" contenteditable="true" oninput="refHTML=this.innerHTML"></div><div class="row" style="margin-top:8px"><button class="btn sm" onclick="loadIntoMain($('#refed').innerHTML)">Load into main</button><button class="btn sm" onclick="refSave()">Save as version</button></div><p class="mut">This is a scratch copy you can edit freely. The original stays unchanged.</p>`;if(refHTML)$("#refed").innerHTML=refHTML}
 function refPanelOptions(){const s=$("#refsel");if(s){const v=s.value;s.innerHTML=refOptions();s.value=v}}
 function rf(c,v){$("#refed").focus();document.execCommand(c,false,v)}
-function openRef(v){if(!v)return;const[t,id]=[v.slice(0,1),v.slice(2)];const h=t=="d"?DR.find(x=>x.id==id)?.content:P.find(x=>x.id==id)?.content;refHTML=h||"";PS.ref=true;localStorage.ps=JSON.stringify(PS);applyPanels();if(!$("#refed"))refPanel();$("#refed").innerHTML=refHTML;if($("#refsel"))$("#refsel").value=v}
+function openRef(v){if(!v)return;const[t,id]=[v.slice(0,1),v.slice(2)];const h=t=="d"?DR.find(x=>x.id==id)?.content:P.find(x=>x.id==id)?.content;refHTML=h||"";PS.ref=true;localStorage.ps2=JSON.stringify(PS);applyPanels();if(!$("#refed"))refPanel();$("#refed").innerHTML=refHTML;if($("#refsel"))$("#refsel").value=v}
 async function refSave(){const h=$("#refed").innerHTML;if(!plain(h))return toast("Nothing to save");const p=cur();const r=await run(sb.from("drafts").insert({workspace_id:WS,user_id:user.id,prompt_id:p.id,content:h,word_count:wc(h),label:"from reference"}).select());if(!DR.some(x=>x.id==r[0].id))DR.unshift(r[0]);renderVers();refPanelOptions();toast("Saved as a version")}
 function renderComments(){const b=$("#pnb_com");if(!b)return;const top=COM.filter(c=>!c.parent_id);
  b.innerHTML=`<div class="mut" id="cselq">${EDS.main?.lastSel?`"${esc(EDS.main.lastSel.slice(0,80))}"`:"Select text in the essay to comment on it, or write a general comment."}</div><div class="row" style="margin:8px 0"><input id="cin" placeholder="Write a comment…" style="flex:1;min-width:0" onkeydown="if(event.key=='Enter')addComment()"><button class="btn sm" onclick="addComment()">Comment</button></div>
- ${top.map(c=>`<div class="cm ${c.resolved?"res":""}">${c.quote?`<q data-q="${esc(c.quote)}" onclick="EDS.main&&EDS.main.selectText(this.dataset.q)">${esc(c.quote.slice(0,120))}</q>`:""}<b style="font-weight:600;color:${hue(c.author||"x")}">${esc(c.author)}</b> <span class="mut">${new Date(c.created_at).toLocaleString()}</span><div>${esc(c.body)}</div>
+ ${top.map(c=>`<div class="cm ${c.resolved?"res":""}">${c.quote?`<q onclick="EDS.main&&EDS.main.selectText('${esc(c.quote).replace(/'/g,"\\'").replace(/\n/g," ")}')">${esc(c.quote.slice(0,120))}</q>`:""}<b style="font-weight:600;color:${hue(c.author||"x")}">${esc(c.author)}</b> <span class="mut">${new Date(c.created_at).toLocaleString()}</span><div>${esc(c.body)}</div>
  ${COM.filter(r=>r.parent_id==c.id).map(r=>`<div style="margin:6px 0 0 14px;border-left:1px solid var(--bd);padding-left:8px"><b style="font-weight:600;color:${hue(r.author||"x")}">${esc(r.author)}</b> ${esc(r.body)}</div>`).join("")}
  <div class="row" style="margin-top:6px"><input id="rp_${c.id}" placeholder="Reply" style="flex:1;min-width:0;padding:5px 10px" onkeydown="if(event.key=='Enter')addComment('${c.id}')"><button class="btn sm" onclick="resolveC('${c.id}',${!c.resolved})">${c.resolved?"Re-open":"Resolve"}</button><button class="btn sm red" onclick="delC('${c.id}')">Delete</button></div></div>`).join("")||'<p class="mut">No comments yet.</p>'}`}
 async function addComment(parent){const el=parent?$("#rp_"+parent):$("#cin"),body=el.value.trim();if(!body)return;const p=cur();const r=await run(sb.from("comments").insert({workspace_id:WS,prompt_id:p.id,user_id:user.id,author:me(),quote:parent?null:(EDS.main?.lastSel||null),body,parent_id:parent||null}).select());if(!COM.some(x=>x.id==r[0].id))COM.push(r[0]);renderComments()}
@@ -384,7 +403,7 @@ function backupPage(){CUR=null;$("#app").innerHTML=`<a class="back" href="#" onc
  <div class="glass"><h3>1 · Copy everything</h3><p class="mut">Copies every essay, your ideas, comments, About me, and optionally saved versions as plain text with clear section labels. Paste it into a Google Doc.</p><label class="mut"><input type="checkbox" id="bv"> include saved versions</label> <label class="mut"><input type="checkbox" id="bc" checked> include comments</label><div class="row" style="margin-top:10px"><button class="btn solid" onclick="copyAll()">Copy everything</button><button class="btn" onclick="dlJSON()">Download exact file (.json)</button></div><textarea id="bt" style="display:none;width:100%;height:200px;margin-top:10px"></textarea></div>
  <div class="glass" style="margin-top:16px"><h3>2 · Restore, step by step</h3><p class="mut">Paste the text you copied earlier, or choose the downloaded file. The site lists what it found. You restore each one separately, and your current text is saved as a version first.</p><textarea id="rt" placeholder="Paste your backup text here…" style="width:100%;height:140px"></textarea><div class="row" style="margin:8px 0"><button class="btn" onclick="readText()">Read pasted text</button><input type="file" id="rf" accept=".json" onchange="readFile(this)"></div><div id="rlist"></div></div>`}
 async function buildText(vers,coms){const[dr,cm]=await Promise.all([vers?run(sb.from("drafts").select("*").eq("workspace_id",WS).order("created_at")):[],coms?run(sb.from("comments").select("*").eq("workspace_id",WS).order("created_at")):[]]);
- let o=`APPLICATION HUB BACKUP · ${new Date().toLocaleString()}\n\n[[ABOUT ME]]\n${h2t(AB)}\n[[END ABOUT ME]]\n\n`;
+ let o=`APPLICATION STUDIO BACKUP · ${new Date().toLocaleString()}\n\n[[ABOUT ME]]\n${h2t(AB)}\n[[END ABOUT ME]]\n\n`;
  for(const u of U){o+=`==================== ${u.name.toUpperCase()} (due ${u.deadline||"n/a"}) ====================\n\n`;
   for(const p of P.filter(x=>x.university_id==u.id)){const t=T.find(x=>x.id==p.topic_id);
    o+=`[[ESSAY|${p.title}]]\nSCHOOL: ${u.name}\nTOPIC: ${t?t.name:"-"}\nSTATUS: ${p.submitted?"submitted":"draft"}\nLIMIT: ${lim(p)}\nCOUNT: ${n_(p)} ${uw(p)}\nPROMPT: ${p.question}\n\n[[TEXT]]\n${h2t(p.content)}\n\n[[IDEAS]]\n${h2t(p.ideas)}\n`;
@@ -393,7 +412,7 @@ async function buildText(vers,coms){const[dr,cm]=await Promise.all([vers?run(sb.
    o+=`[[END ESSAY]]\n\n`}}return o}
 async function copyAll(){const t=await buildText($("#bv").checked,$("#bc").checked);try{await navigator.clipboard.writeText(t);toast("Copied! Paste it into a Google Doc.")}catch(e){const a=$("#bt");a.style.display="block";a.value=t;a.select();toast("Select all and copy from the box below")}}
 async function dlJSON(){const[dr,cm]=await Promise.all([run(sb.from("drafts").select("*").eq("workspace_id",WS)),run(sb.from("comments").select("*").eq("workspace_id",WS))]);
- const blob=new Blob([JSON.stringify({version:2,exported:new Date().toISOString(),about:AB,universities:U,topics:T,prompts:P,drafts:dr,comments:cm},null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="application-hub-backup-"+new Date().toISOString().slice(0,10)+".json";a.click()}
+ const blob=new Blob([JSON.stringify({version:2,exported:new Date().toISOString(),about:AB,universities:U,topics:T,prompts:P,drafts:dr,comments:cm},null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="application-studio-backup-"+new Date().toISOString().slice(0,10)+".json";a.click()}
 function parseBackup(t){const out={about:null,essays:[]};const am=t.match(/\[\[ABOUT ME\]\]([\s\S]*?)\[\[END ABOUT ME\]\]/);if(am&&am[1].trim())out.about=t2h(am[1]);const re=/\[\[ESSAY\|(.+?)\]\]([\s\S]*?)\[\[END ESSAY\]\]/g;let m;
  while(m=re.exec(t)){const b=m[2],sec=n=>{const x=b.match(new RegExp("\\[\\["+n+"\\]\\]\\n?([\\s\\S]*?)(?=\\n\\[\\[[A-Z]+\\]\\]|$)"));return x?x[1].trim():null};out.essays.push({title:m[1].trim(),status:(b.match(/STATUS:\s*(\w+)/)||[])[1],content:t2h(sec("TEXT")),ideas:t2h(sec("IDEAS"))})}return out}
 function readText(){RS=parseBackup($("#rt").value);if(!RS.essays.length&&!RS.about)return toast("Nothing found. Paste the full backup text, including the [[ESSAY|…]] lines.");listRS()}
@@ -411,6 +430,16 @@ function closeM(){$("#modal").classList.remove("show")}
 function confetti(){const c=$("#cv"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;const cols=["#ff8a4c","#ff4fa3","#d94bd8","#8b6bff","#4aa8ff","#ffc86b"];
  const ps=Array.from({length:190},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:Math.random()*4-2,vy:Math.random()*4+2,r:Math.random()*7+4,c:cols[Math.floor(Math.random()*6)],a:Math.random()*6}));let f=0;
  (function loop(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);x.restore()});if(++f<230)requestAnimationFrame(loop);else x.clearRect(0,0,c.width,c.height)})()}
+let megaRAF=null;
+function mega(){const o=$("#mega");o.classList.add("show");const c=$("#mcv"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;const cols=["#ff8a4c","#ff4fa3","#d94bd8","#8b6bff","#4aa8ff","#ffc86b","#4be3a8","#ffffff"],ps=[];
+ const burst=(bx,by)=>{const n=110,col=cols[Math.random()*cols.length|0],s0=Math.random()*3+3;for(let i=0;i<n;i++){const a=Math.PI*2*i/n,s=s0*(.5+Math.random());ps.push({x:bx,y:by,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:90+Math.random()*40,c:col,t:0})}};
+ const rain=()=>{for(let i=0;i<5;i++)ps.push({x:Math.random()*c.width,y:-12,vx:Math.random()*2-1,vy:Math.random()*3+2,l:420,c:cols[Math.random()*cols.length|0],t:1,a:Math.random()*6,r:Math.random()*8+4})};
+ cancelAnimationFrame(megaRAF);let f=0;
+ (function loop(){x.fillStyle="rgba(7,6,21,.2)";x.fillRect(0,0,c.width,c.height);if(f%18==0)burst(Math.random()*c.width,Math.random()*c.height*.65+30);if(f<20)for(let k=0;k<3;k++)burst(Math.random()*c.width,Math.random()*c.height*.6+30);rain();
+  for(let i=ps.length-1;i>=0;i--){const p=ps[i];p.x+=p.vx;p.y+=p.vy;p.l--;if(p.t==0){p.vy+=.06;p.vx*=.99;x.globalAlpha=Math.max(0,p.l/90);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2.4,0,7);x.fill()}else{p.a+=.1;x.globalAlpha=1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);x.restore()}if(p.l<=0||p.y>c.height+20)ps.splice(i,1)}
+  x.globalAlpha=1;f++;megaRAF=requestAnimationFrame(loop)})()}
+function closeMega(){$("#mega").classList.remove("show");cancelAnimationFrame(megaRAF)}
+
 boot();
 
 </script></body></html>
