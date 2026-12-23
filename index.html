@@ -115,6 +115,16 @@ body[data-page=write] .rail,body.focus .rail{display:none}
 .tcard .ico,.eh .ico{display:inline-grid;place-items:center}.tcard.sm .ico{width:38px;height:38px;border:1px solid rgba(255,255,255,.55);border-radius:12px;background:rgba(255,255,255,.05)}
 .eh .ico{width:54px;height:54px;border:1px solid rgba(255,255,255,.6);border-radius:16px}
 h2{margin-top:56px}
+
+.aprev{display:block;-webkit-line-clamp:unset;max-height:320px;overflow:hidden;position:relative;margin:12px 0 0;font-size:15px;line-height:1.6;color:#fff}
+.aprev.open{max-height:none}.aprev:not(.open)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,rgba(26,17,55,.96));pointer-events:none}
+.aprev p{margin:0 0 .5em}.aprev ol,.aprev ul{margin:0 0 .5em;padding-left:34px}.aprev li{margin:2px 0}
+
+.aprev{max-height:none!important}.aprev:not(.open)::after{display:none}
+.asec{padding:14px 0 6px;border-top:1px solid var(--bd)}.asec:first-child{border-top:0;padding-top:4px}
+.asec:not(.nohead)>:first-child{font-weight:700;letter-spacing:.12em;font-size:12.5px;color:#c9b6ff;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.chips .pill{cursor:pointer}.chips .pill.on{background:rgba(169,139,255,.28);border-color:var(--pri);color:#fff}
+.pn .aprev{max-height:60vh!important;overflow:auto;margin-top:12px}
 </style></head><body>
 <canvas id="bg"></canvas><div class="veil"></div><canvas id="cv"></canvas><div id="toast"></div>
 <div id="modal"><div class="box"><h2 id="mt" style="margin:8px 0">Essay submitted</h2><p id="mmsg" class="mut"></p><button class="btn solid" onclick="closeM()">Keep going</button></div></div>
@@ -287,6 +297,18 @@ function home(){CUR=null;document.body.dataset.page="";
  <div class="hgrid"><div class="glass hv" id="h_venn"></div><div class="hside"><div class="glass" id="h_schools"></div><div class="glass" id="h_about"></div></div></div>
  <h2 style="margin-top:34px">Topics</h2><div class="grid g4s" id="h_topics"></div>`;
  homeParts()}
+let ABX=true;function togAbout(){}
+function cleanAB(h){return (h||"").replace(/<script[\s\S]*?<\/script>/gi,"").replace(/\son\w+="[^"]*"/gi,"").replace(/<span class="ql-ui"[^>]*><\/span>/g,"")}
+function aboutSections(h){const d=document.createElement("div");d.innerHTML=cleanAB(h);const out=[];let cur=null;
+ [...d.childNodes].forEach(n=>{const t=(n.textContent||"").trim(),html=n.nodeType==1?n.outerHTML:(t?"<p>"+esc(t)+"</p>":"");
+  const head=n.nodeType==1&&t&&t.length<=40&&t==t.toUpperCase()&&/[A-Z]/.test(t)&&!n.querySelector("li");
+  if(head){cur={title:t.charAt(0)+t.slice(1).toLowerCase(),head:true,html};out.push(cur)}
+  else if(html&&html.replace(/<[^>]+>/g,"").trim()){if(!cur){cur={title:"Intro",head:false,html:""};out.push(cur)}cur.html+=html}});
+ return out}
+let AS=null;
+function setAS(i){AS=i;aboutPanel()}
+function aboutPanel(){const b=$("#pnb_about");if(!b)return;const S=aboutSections(AB);
+ b.innerHTML=`<div class="chips"><a href="#" class="pill ${AS=="all"?"on":""}" onclick="setAS('all');return false">Show all</a>${S.map((s,i)=>`<a href="#" class="pill ${AS===i?"on":""}" onclick="setAS(${i});return false">${esc(s.title)}</a>`).join("")}<a class="pen" href="#/about" title="Edit About me" style="margin-left:auto">${PEN}</a></div>${AS===null?'<p class="mut" style="margin:10px 0 0">Pick a section to read it.</p>':`<div class="aprev open">${AS=="all"?S.map(s=>`<div class="asec ${s.head?"":"nohead"}">${s.html}</div>`).join(""):(S[AS]?S[AS].html:"")}</div>`}`}
 function aboutText(){const t=(AB||"").replace(/<\/(p|div|li|h\d)>/gi," ").replace(/<[^>]+>/g,"").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").trim();return t}
 const PEN='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
 const GT=[["ideas","Come up with ideas"],["ref","Write a reference draft"],["write","Write words"],["submit","Submit essays"],["custom","Custom goal"]];
@@ -315,7 +337,9 @@ function homeParts(){if(!$("#h_hero"))return;
  const row=u=>{const ps=P.filter(p=>p.university_id==u.id),dn=ps.filter(p=>p.submitted).length,all=ps.length&&dn==ps.length,dl=dleft(u.deadline);
   return `<details class="srow"><summary><span class="tick ${all?"y":""}">${all?"✓":""}</span><span class="grow" style="${all?"color:var(--mut)":""}">${esc(u.name)}</span><span class="mut">${dn}/${ps.length}</span><span class="mut" style="width:62px;text-align:right">${dl==null?"":dl<0?"passed":`<span class="${dl<=14?"soon":""}">${dl}d</span>`}</span></summary><div class="bar" style="margin:4px 0 6px"><i style="width:${ps.length?dn/ps.length*100:0}%"></i></div>${u.deadline?`<div class="mut" style="margin-bottom:4px">Due ${u.deadline}${u.round?" · "+esc(u.round):""}</div>`:""}${ps.map(p=>`<div class="li" onclick="openP('${p.id}')"><span class="tick ${p.submitted?"y":""}">${p.submitted?"✓":""}</span><span style="${p.submitted?"color:var(--mut)":""}">${esc(p.title.replace(/^[^:]+:\s*/,""))}${p.optional?" (optional)":""}</span></div>`).join("")}${u.name=="UCAS (UK)"?`<button class="btn sm" style="margin-top:6px" onclick="location.hash='#/ucas/all'">All 3 questions together</button>`:""}</details>`};
  $("#h_schools").innerHTML=`<h3>Schools</h3>${schools.map(row).join("")}${ca?`<div class="divider"></div><div class="mut" style="margin-bottom:2px">Shared application</div>${row(ca)}`:""}`;
- const at=aboutText();$("#h_about").innerHTML=`<div class="row sp"><h3 style="margin:0">About me</h3><a class="pen" href="#/about" title="Edit About me">${PEN}</a></div><p class="aprev ${at?"":"mut"}">${at?esc(at):"Nothing yet. Press the pencil to write about yourself."}</p>`;
+ const at=aboutText(),ah=(AB||"").replace(/<script[\s\S]*?<\/script>/gi,"").replace(/\son\w+="[^"]*"/gi,"").replace(/<span class="ql-ui"[^>]*><\/span>/g,"");
+ $("#h_about").innerHTML=`<div class="row sp"><h3 style="margin:0">About me</h3><a class="pen" href="#/about" title="Edit About me">${PEN}</a></div>${at?`<div class="aprev open" id="aprev">${aboutSections(AB).map(s=>`<div class="asec ${s.head?"":"nohead"}">${s.html}</div>`).join("")}</div>`:'<p class="mut" style="margin-top:10px">Nothing yet. Press the pencil to write about yourself.</p>'}`;
+
  $("#h_topics").innerHTML=T.map(topicCard).join("")}
 function topicCard(t){const ps=P.filter(p=>p.topic_id==t.id),dn=ps.filter(p=>p.submitted).length,info=TI(t.name),first=ps.find(p=>!p.submitted)||ps[0];
  return `<div class="glass tcard sm" style="--c:${t.color}" title="${esc(info.desc||"")}" onclick="openP('${first?.id}')"><div class="row sp"><span class="ico">${icon(t.name,24)}</span><span class="pill ${dn==ps.length&&ps.length?"done":""}">${dn}/${ps.length}</span></div><h3>${esc(t.name)}</h3><div class="row" style="gap:5px">${ps.map(p=>`<a class="pill ${p.submitted?"done":""}" href="#" onclick="event.stopPropagation();openP('${p.id}');return false">${p.submitted?"✓ ":""}${esc(uni(p.university_id).name)}${p.optional?"*":""}</a>`).join("")}</div></div>`}
@@ -367,7 +391,7 @@ function togCount(){HIDEC=!HIDEC;localStorage.hidec=HIDEC?"1":"0";document.body.
 async function mountP(k,p){
  if(k=="main")await mountBlock($("#pnb_main"),p,"main");
  else if(k=="ideas"){$("#pnb_ideas").innerHTML=tbHTML("ideas")+'<div id="ideaed"></div><div class="mut" style="margin-top:6px">Rough thoughts for this essay. Shared and saved live.</div>';EDS.ideas=await mkEditor($("#ideaed"),{key:"ideas:"+p.id,html:p.ideas||"",ph:"Dump ideas, memories, phrases, half-sentences…",dark:true,onHTML:async h=>{p.ideas=h;await sb.from("prompts").update({ideas:h}).eq("id",p.id)}})}
- else if(k=="about"){$("#pnb_about").innerHTML=tbHTML("about")+'<div id="abouted"></div><div class="mut" style="margin-top:6px">Everything about you, shared across all essays.</div>';EDS.about=await mkEditor($("#abouted"),{key:"about:"+WS,html:AB,ph:"Write everything about you…",dark:true,onHTML:async h=>{AB=h;await sb.from("workspaces").update({about:h}).eq("id",WS)}})}
+ else if(k=="about")aboutPanel()
  else if(k=="ex"){const n=p.example?p.example.trim().split(/\s+/).length:0;$("#pnb_ex").innerHTML=p.example?`<div class="sample">${esc(p.example)}</div><p class="mut">${n} words${p.max_limit&&p.unit=="words"&&n>p.max_limit?` · <span class="bad">over this prompt's ${p.max_limit}-word limit</span>`:""}. Inspiration only - keep your own voice.</p>`:'<p class="mut">No sample essay is available for this prompt.</p>'}
  else if(k=="ref")refPanel();else if(k=="com")renderComments();else if(k=="tips")renderTips();else if(k=="vers")renderVers();else if(k=="sent")renderSent()}
 async function mountBlock(host,p,key){
