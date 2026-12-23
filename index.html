@@ -120,11 +120,11 @@ h2{margin-top:56px}
 .aprev.open{max-height:none}.aprev:not(.open)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,rgba(26,17,55,.96));pointer-events:none}
 .aprev p{margin:0 0 .5em}.aprev ol,.aprev ul{margin:0 0 .5em;padding-left:34px}.aprev li{margin:2px 0}
 
-.aprev{max-height:none!important}.aprev:not(.open)::after{display:none}
 .asec{padding:14px 0 6px;border-top:1px solid var(--bd)}.asec:first-child{border-top:0;padding-top:4px}
 .asec:not(.nohead)>:first-child{font-weight:700;letter-spacing:.12em;font-size:12.5px;color:#c9b6ff;margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.chips .pill{cursor:pointer}.chips .pill.on{background:rgba(169,139,255,.28);border-color:var(--pri);color:#fff}
 .pn .aprev{max-height:60vh!important;overflow:auto;margin-top:12px}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;align-items:start}.agrid .aboutPg .ql-editor,.agrid .aboutPg .basic{min-height:150px}.asc h3{margin:0 0 8px;color:#c9b6ff;letter-spacing:.06em}@media(max-width:900px){.agrid{grid-template-columns:1fr}}
 </style></head><body>
 <canvas id="bg"></canvas><div class="veil"></div><canvas id="cv"></canvas><div id="toast"></div>
 <div id="modal"><div class="box"><h2 id="mt" style="margin:8px 0">Essay submitted</h2><p id="mmsg" class="mut"></p><button class="btn solid" onclick="closeM()">Keep going</button></div></div>
@@ -297,13 +297,13 @@ function home(){CUR=null;document.body.dataset.page="";
  <div class="hgrid"><div class="glass hv" id="h_venn"></div><div class="hside"><div class="glass" id="h_schools"></div><div class="glass" id="h_about"></div></div></div>
  <h2 style="margin-top:34px">Topics</h2><div class="grid g4s" id="h_topics"></div>`;
  homeParts()}
-let ABX=true;function togAbout(){}
+let ABX=false;function togAbout(){ABX=!ABX;homeParts()}
 function cleanAB(h){return (h||"").replace(/<script[\s\S]*?<\/script>/gi,"").replace(/\son\w+="[^"]*"/gi,"").replace(/<span class="ql-ui"[^>]*><\/span>/g,"")}
 function aboutSections(h){const d=document.createElement("div");d.innerHTML=cleanAB(h);const out=[];let cur=null;
  [...d.childNodes].forEach(n=>{const t=(n.textContent||"").trim(),html=n.nodeType==1?n.outerHTML:(t?"<p>"+esc(t)+"</p>":"");
   const head=n.nodeType==1&&t&&t.length<=40&&t==t.toUpperCase()&&/[A-Z]/.test(t)&&!n.querySelector("li");
-  if(head){cur={title:t.charAt(0)+t.slice(1).toLowerCase(),head:true,html};out.push(cur)}
-  else if(html&&html.replace(/<[^>]+>/g,"").trim()){if(!cur){cur={title:"Intro",head:false,html:""};out.push(cur)}cur.html+=html}});
+  if(head){cur={title:t.charAt(0)+t.slice(1).toLowerCase(),raw:t,head:true,html,body:""};out.push(cur)}
+  else if(html&&html.replace(/<[^>]+>/g,"").trim()){if(!cur){cur={title:"Intro",raw:"INTRO",head:false,html:"",body:""};out.push(cur)}cur.html+=html;cur.body+=html}});
  return out}
 let AS=null;
 function setAS(i){AS=i;aboutPanel()}
@@ -324,9 +324,10 @@ function goalsPage(){CUR=null;document.body.dataset.page="";const g=glGet();
  <div class="hgrid" style="margin-top:18px"><div class="glass"><h3>Add a goal</h3><label class="mut">What kind</label><select id="gt">${GT.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join("")}</select><label class="mut" style="margin-top:10px;display:block">Name (optional)</label><input id="gl" placeholder="e.g. 5 ideas for Why this school"><label class="mut" style="margin-top:10px;display:block">Target number</label><input id="gn" type="number" min="1" value="3"><p class="mut">Submit goals count on their own when you submit an essay. The rest you tick up with +1.</p><button class="btn solid" onclick="addGoal()">Add goal</button></div>
  <div class="glass"><h3>Today</h3>${g.items.length?g.items.map(i=>`<div class="goal ${i.done>=i.target?"hit":""}"><div class="row sp"><b style="font-weight:500">${esc(i.label)}</b><a href="#" class="mut" onclick="delGoal('${i.id}');return false">remove</a></div><div class="row sp" style="margin-top:6px"><span class="gnum">${i.done}<span class="mut"> / ${i.target}</span></span>${i.type=="submit"?'<span class="mut">counts automatically</span>':`<span class="row"><button class="btn sm" onclick="goalBump(null,-1,'${i.id}')">-1</button><button class="btn sm solid" onclick="goalBump(null,1,'${i.id}')">+1</button></span>`}</div><div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,i.done/i.target*100)}%"></i></div></div>`).join(""):'<p class="mut">No goals yet. Add one on the left.</p>'}</div></div>`}
 async function aboutPage(){CUR=null;document.body.dataset.page="";
- $("#app").innerHTML=`<h1 class="big" style="font-size:clamp(34px,5vw,60px);margin:10px 0 4px">About me</h1><p class="mut">Everything about you in one place. Shared with your team and saved live.</p><div class="glass" style="margin-top:16px">${tbHTML("about")}<div id="aboutPg" class="aboutPg"></div></div>`;
- const ed=await mkEditor($("#aboutPg"),{key:"about:"+WS,html:AB,ph:"Write everything about you: family, places, stories, achievements, quirks…",dark:true,onHTML:async h=>{AB=h;await sb.from("workspaces").update({about:h}).eq("id",WS)}});
- if(route().v=="about")EDS.about=ed;else ed.destroy&&ed.destroy()}
+ let S=aboutSections(AB);if(!S.length)S=[{title:"About me",raw:"ABOUT ME",head:true,body:cleanAB(AB)}];
+ const sync=async()=>{AB=S.map(s=>(s.head?`<p>${esc(s.raw)}</p>`:"")+s.body).join("");await sb.from("workspaces").update({about:AB}).eq("id",WS)};
+ $("#app").innerHTML=`<h1 class="big" style="font-size:clamp(34px,5vw,60px);margin:10px 0 4px">About me</h1><p class="mut">Five areas, each saved live and shared with your team.</p><div class="agrid">${S.map((s,i)=>`<div class="glass asc"><h3>${esc(s.title)}</h3>${tbHTML("s"+i)}<div id="as${i}" class="aboutPg"></div></div>`).join("")}</div>`;
+ for(let i=0;i<S.length;i++){const ed=await mkEditor($("#as"+i),{key:"about:"+WS+":"+S[i].raw.toLowerCase().replace(/\W+/g,"-"),html:S[i].body,ph:"Write here…",dark:true,onHTML:async h=>{S[i].body=h;await sync()}});if(route().v=="about")EDS["s"+i]=ed;else ed.destroy&&ed.destroy()}}
 function homeParts(){if(!$("#h_hero"))return;
  const n=P.length,d=P.filter(p=>p.submitted).length,pc=n?Math.round(d/n*100):0;
  const nx=U.filter(u=>u.deadline).map(u=>({u,dl:dleft(u.deadline)})).filter(x=>x.dl>=0).sort((a,b)=>a.dl-b.dl).slice(0,3);
@@ -338,7 +339,8 @@ function homeParts(){if(!$("#h_hero"))return;
   return `<details class="srow"><summary><span class="tick ${all?"y":""}">${all?"✓":""}</span><span class="grow" style="${all?"color:var(--mut)":""}">${esc(u.name)}</span><span class="mut">${dn}/${ps.length}</span><span class="mut" style="width:62px;text-align:right">${dl==null?"":dl<0?"passed":`<span class="${dl<=14?"soon":""}">${dl}d</span>`}</span></summary><div class="bar" style="margin:4px 0 6px"><i style="width:${ps.length?dn/ps.length*100:0}%"></i></div>${u.deadline?`<div class="mut" style="margin-bottom:4px">Due ${u.deadline}${u.round?" · "+esc(u.round):""}</div>`:""}${ps.map(p=>`<div class="li" onclick="openP('${p.id}')"><span class="tick ${p.submitted?"y":""}">${p.submitted?"✓":""}</span><span style="${p.submitted?"color:var(--mut)":""}">${esc(p.title.replace(/^[^:]+:\s*/,""))}${p.optional?" (optional)":""}</span></div>`).join("")}${u.name=="UCAS (UK)"?`<button class="btn sm" style="margin-top:6px" onclick="location.hash='#/ucas/all'">All 3 questions together</button>`:""}</details>`};
  $("#h_schools").innerHTML=`<h3>Schools</h3>${schools.map(row).join("")}${ca?`<div class="divider"></div><div class="mut" style="margin-bottom:2px">Shared application</div>${row(ca)}`:""}`;
  const at=aboutText(),ah=(AB||"").replace(/<script[\s\S]*?<\/script>/gi,"").replace(/\son\w+="[^"]*"/gi,"").replace(/<span class="ql-ui"[^>]*><\/span>/g,"");
- $("#h_about").innerHTML=`<div class="row sp"><h3 style="margin:0">About me</h3><a class="pen" href="#/about" title="Edit About me">${PEN}</a></div>${at?`<div class="aprev open" id="aprev">${aboutSections(AB).map(s=>`<div class="asec ${s.head?"":"nohead"}">${s.html}</div>`).join("")}</div>`:'<p class="mut" style="margin-top:10px">Nothing yet. Press the pencil to write about yourself.</p>'}`;
+ $("#h_about").innerHTML=`<div class="row sp"><h3 style="margin:0">About me</h3><a class="pen" href="#/about" title="Edit About me">${PEN}</a></div>${at?`<div class="aprev ${ABX?"open":""}" id="aprev">${aboutSections(AB).map(s=>`<div class="asec ${s.head?"":"nohead"}">${s.html}</div>`).join("")}</div><button class="btn sm" id="abtn" style="margin-top:10px" onclick="togAbout()">${ABX?"Show less":"Show everything"}</button>`:'<p class="mut" style="margin-top:10px">Nothing yet. Press the pencil to write about yourself.</p>'}`;
+ const ap=$("#aprev");if(ap&&!ABX&&ap.scrollHeight&&ap.scrollHeight<=ap.clientHeight+6)$("#abtn").style.display="none";
 
  $("#h_topics").innerHTML=T.map(topicCard).join("")}
 function topicCard(t){const ps=P.filter(p=>p.topic_id==t.id),dn=ps.filter(p=>p.submitted).length,info=TI(t.name),first=ps.find(p=>!p.submitted)||ps[0];
