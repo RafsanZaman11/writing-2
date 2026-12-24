@@ -132,7 +132,8 @@ h2{margin-top:56px}
 .tools{width:292px;flex:none;position:sticky;top:12px;padding:14px 14px 10px;border-radius:22px;max-height:calc(100vh - 24px);overflow:auto}
 .ttl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
 .tg{margin-top:6px}.tg summary{cursor:pointer;font-size:13.5px;padding:8px 4px;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center}.tg summary::-webkit-details-marker{display:none}
-.tg summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:.2s;margin-right:4px;opacity:.7}.tg[open] summary::after{transform:rotate(225deg)}
+.tg summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:.2s;margin-right:4px;opacity:.7}.tg[open]>summary::after{transform:rotate(225deg)}
+.tg-sub{margin:2px 0}.tg-sub>summary{padding:7px 8px;font-weight:400;border-radius:12px}.tg-sub>summary:hover{background:rgba(255,255,255,.07)}.tg-sub-body{padding:2px 0 4px 12px}.tg-sub .trow{padding:6px 8px}
 .trow{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:12px;cursor:pointer;font-size:13.5px;user-select:none}.trow:hover{background:rgba(255,255,255,.07)}
 .ti{display:inline-grid;place-items:center;color:#e3dcff;opacity:.9}
 .sw2{position:relative;width:34px;height:20px;border-radius:20px;background:#6a6684;flex:none;transition:.2s;cursor:pointer}
@@ -203,9 +204,10 @@ body[data-page=write] .wgrid{margin-top:6px;gap:16px}
 @media(min-width:701px) and (max-width:1100px){.cmcol{width:160px;margin-left:16px}}
 /* 65/35 swap */
 #bigspot{display:none;min-width:0}
-.wgrid.swap #bigspot{display:block;order:1;flex:0 0 calc(65% - 8px)}
-.wgrid.swap .wcol{order:2;flex:0 0 calc(35% - 8px)}
-.wgrid.swap .tools{display:none}
+.wgrid.swap{display:grid;grid-template-columns:minmax(0,65fr) minmax(0,35fr);gap:16px;align-items:start}
+.wgrid.swap #bigspot{display:block;grid-column:1;grid-row:1 / span 2;order:unset}
+.wgrid.swap .wcol{grid-column:2;grid-row:1;order:unset;flex:none;width:auto}
+.wgrid.swap .tools{display:block;grid-column:2;grid-row:2;width:100%;position:static;max-height:none}
 .wgrid.swap .cmhead{flex-direction:column;align-items:stretch}.wgrid.swap .cmhead input,.wgrid.swap .crow input{width:100%;min-width:0}.wgrid.swap .crow{flex-wrap:wrap}
 .wgrid.swap .paper .ql-editor,.wgrid.swap .paper .basic{padding:18px 16px;font-size:16px}
 .wgrid.swap .cmcol{width:130px;margin-left:12px}
@@ -215,10 +217,14 @@ body[data-page=write] .wgrid{margin-top:6px;gap:16px}
 .pcb{display:inline-flex;align-items:center;gap:5px;border:1px solid #cfc8b6;background:#fff;color:#4a4463;border-radius:9px;height:26px;padding:0 9px;cursor:pointer;font:inherit;font-size:12px}
 .pn.big .pcb{background:#4a3aa8;color:#fff;border-color:#4a3aa8}
 .cream .chips .pen{display:none}
-.wgrid.brain .bsarea:not(.hidden){display:grid;grid-template-columns:minmax(0,65fr) minmax(0,35fr);grid-template-rows:auto 1fr;align-items:start}
-.wgrid.brain .bsarea>.pn{grid-column:2}
-.wgrid.brain .bsarea>.pn.big{grid-column:1;grid-row:1 / span 2}
-@media(max-width:700px){.wgrid.swap #bigspot,.wgrid.swap .wcol{flex:none;width:100%}.wgrid.brain .bsarea:not(.hidden){display:flex}}
+.wgrid.brain{display:grid;grid-template-columns:minmax(0,65fr) minmax(0,35fr);gap:16px;align-items:start}
+.wgrid.brain #bsarea:not(.hidden){display:block;grid-column:1;grid-row:1;min-width:0}
+.wgrid.brain .tools{display:block;grid-column:2;grid-row:1;width:100%;position:static;max-height:none}
+.wgrid:not(.brain) #row_main,.wgrid:not(.brain) #slot_main{display:none!important}
+#pn_main .paper .ql-editor,#pn_main .paper .basic{min-height:220px;padding:18px 16px;font-size:16px}
+#pn_main.big .paper .ql-editor,#pn_main.big .paper .basic{min-height:55vh;padding:28px 6%;font-size:18px}
+#pn_main:not(.big) .cmcol,#pn_main:not(.big) .cmsvg{display:none}
+@media(max-width:700px){.wgrid.swap,.wgrid.brain{display:flex;flex-direction:column}.wgrid.swap #bigspot,.wgrid.swap .wcol,.wgrid.swap .tools,.wgrid.brain #bsarea:not(.hidden),.wgrid.brain .tools{flex:none;width:100%}}
 /* narrow screens: comments sit under the essay so the text stays readable */
 @media(min-width:701px) and (max-width:1100px){.wgrid.swap .pwrap{flex-direction:column;align-items:stretch}.wgrid.swap .pwrap .paper{flex:none}.wgrid.swap .cmcol{width:100%;margin:10px 0 0}.wgrid.swap .ccard,.wgrid.swap .cmhead{position:static;margin-bottom:8px}.wgrid.swap .cmsvg{display:none}}
 /* home */
@@ -236,6 +242,8 @@ body[data-page=write] .wgrid{margin-top:6px;gap:16px}
 .bigpick{max-width:760px;margin:8px 0}
 /* ideas page */
 #pn_ideas{container-type:inline-size;color:#201c2c}#pn_ideas .pnb{max-height:none!important;overflow:visible}
+#wlay:not(.brain) #pn_ideas #sparkbtn,#wlay:not(.brain) #pn_ideas #joker,#wlay:not(.brain) #pn_ideas .ptools,#wlay:not(.brain) #pn_ideas #mine,#wlay:not(.brain) #pn_ideas #tbar,#wlay:not(.brain) #pn_ideas .tray,#wlay:not(.brain) #pn_ideas .tb,#wlay:not(.brain) #pn_ideas #sky,#wlay:not(.brain) #pn_ideas .bshead,#wlay:not(.brain) #pn_ideas .strip,#wlay:not(.brain) #pn_ideas #remember,#wlay:not(.brain) #pn_ideas .mk,#wlay:not(.brain) #pn_ref .tb{display:none!important}
+#wlay:not(.brain) #pn_ideas .pfoot{min-height:0;padding-left:0;margin-top:6px}#wlay:not(.brain) #pn_ideas .page{border:0;background:transparent;padding:0}#wlay:not(.brain) #pn_ideas .bsx{gap:0;margin-top:0}#wlay:not(.brain) #pn_ideas .gwrap .basic,#wlay:not(.brain) #pn_ideas .gwrap .ql-editor{min-height:180px}
 .bsw{position:relative}#boom{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 .bshead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bstabs{display:flex;gap:6px;flex:1}
 .bstabs button,.ptools button,.mk,.reuse button{display:inline-flex;gap:6px;align-items:center;border:1px solid #d5cde8;background:#fff;color:#3a345a;border-radius:99px;padding:5px 12px;font:inherit;font-size:12.5px;cursor:pointer}
@@ -498,7 +506,7 @@ function aboutSections(h){const d=document.createElement("div");d.innerHTML=clea
   if(head){cur={title:t.charAt(0)+t.slice(1).toLowerCase(),raw:t,head:true,html,body:""};out.push(cur)}
   else if(html&&html.replace(/<[^>]+>/g,"").trim()){if(!cur){cur={title:"Intro",raw:"INTRO",head:false,html:"",body:""};out.push(cur)}cur.html+=html;cur.body+=html}});
  return out}
-let AS=null;
+let AS="all";
 function setAS(i){AS=i;aboutPanel()}
 function aboutPanel(){const b=$("#pnb_about");if(!b||ABED&&b.querySelector(".asx"))return;const S=aboutSections(AB);
  b.innerHTML=`<div class="chips"><a href="#" class="pill ${AS=="all"?"on":""}" onclick="setAS('all');return false">Show all</a>${S.map((s,i)=>`<a href="#" class="pill ${AS===i?"on":""}" onclick="setAS(${i});return false">${esc(s.title)}</a>`).join("")}<a class="pen" href="#/about" title="Edit About Me" style="margin-left:auto">${PEN}</a></div>${AS===null?'<p class="mut" style="margin:10px 0 0">Pick a section to read it.</p>':`<div class="aprev open">${AS=="all"?S.map(s=>`<div class="asec ${s.head?"":"nohead"}">${s.html}</div>`).join(""):(S[AS]?S[AS].html:"")}</div>`}`}
@@ -569,19 +577,21 @@ function venn(){const names=Object.keys(VL.circles);const have=names.filter(n=>U
 /* ---------- ESSAY PAGE ---------- */
 const TIP={file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',tip:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',spark:'<path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z"/>',book:'<path d="M3 5a2 2 0 0 1 2-2h6v16H5a2 2 0 0 0-2 2zM21 5a2 2 0 0 0-2-2h-6v16h6a2 2 0 0 1 2 2z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',msg:'<path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5A8 8 0 1 1 21 12z"/>',hash:'<path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/>',focus:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',expand:'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>'};
 function ti(n,s){return `<svg viewBox="0 0 24 24" width="${s||18}" height="${s||18}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${TIP[n]}</svg>`}
-const ROWS_REF=[["ex","file","Examples"],["vers","clock","Versions"],["tips","tip","Tips"]],ROWS_BR=[["ideas","spark","Ideas"],["ref","book","References"],["about","user","About Me"]];
+const ROWS_REF=[["ex","file","Examples"],["vers","clock","Versions"],["tips","tip","Tips"],["ref","book","References"]],ROWS_BR=[["ideas","spark","Ideas"],["about","user","About Me"]];
 let SHOWC=localStorage.showc=="1",COMPOSE=null,LTm=null,exT=null;
 let MNT={},PFULL=false;
 function headHTML(p){const u=uni(p.university_id),c=(T.find(x=>x.id==p.topic_id)||{}).color||"#a98bff";return `<div class="pstrip" style="--c:${c}"><div class="row sp"><b style="font-weight:500">${esc(u.name)} · ${esc(p.title.replace(/^[^:]+:\s*/,""))}</b><div class="row"><span class="pill">${lim(p)}</span>${u.deadline?`<span class="pill">Due ${dueText(u)}</span>`:""}${p.optional?'<span class="pill">optional</span>':""}</div></div>
  <div class="ptxt ${PFULL?"":"clamp"}">${esc(p.question)}</div><div class="row sp"><a href="#" class="mut" onclick="togPrompt();return false">${PFULL?"Hide full prompt":"Show full prompt"}</a><span class="mut"><span id="pres"></span>${p.updated_by?`edited by ${esc(p.updated_by)}${p.updated_at?" · "+new Date(p.updated_at).toLocaleString():""}`:""}</span></div></div>`}
 function togPrompt(){PFULL=!PFULL;refreshHead()}
 function refreshHead(){const p=cur();if(p&&$("#headbox"))$("#headbox").innerHTML=headHTML(p)}
-function card(k,t){return `<div class="pn cream hidden" id="pn_${k}"><div class="pnh"><b>${t}</b><span style="display:flex;gap:6px"><button class="pcb" id="pc_${k}" onclick="togBig('${k}')"></button><button class="xp" onclick="togXp('${k}')" title="Expand or shrink">${ti("expand",14)}</button></span></div><div id="pnb_${k}" class="pnb"></div></div>`}
-function toolsHTML(){const row=([k,ic,l])=>`<div class="trow" onclick="togP('${k}')"><span class="ti">${ti(ic)}</span><span class="grow">${l}</span><span class="sw2" id="sw_${k}"></span></div><div class="slot hidden" id="slot_${k}">${card(k,l)}</div>`;
- return `<aside class="tools glass"><div class="ttl">Tools</div><details open class="tg"><summary>References</summary>${ROWS_REF.map(row).join("")}</details><details open class="tg"><summary>Brainstorm Stuff</summary><div class="trow" onclick="togBrain()"><span class="ti">${ti("grid")}</span><span class="grow">Complete brainstorm</span><span class="sw2" id="sw_brain"></span></div>${ROWS_BR.map(row).join("")}</details></aside>`}
+function card(k,t){return `<div class="pn cream hidden" id="pn_${k}"><div class="pnh"><b>${t}</b><span style="display:flex;gap:6px"><button class="pcb" id="pc_${k}" onclick="togBig('${k}')"></button><button class="xp" onclick="togXp('${k}')" title="Expand or shrink">${ti("expand",14)}</button></span></div><div id="pnb_slot_${k}" class="pnb"></div></div>`}
+function cardBodyId(k){return k=="main"?"pnb_slot_main":"pnb_"+k}
+function toolsHTML(){const row=([k,ic,l],id)=>`<div class="trow"${id?` id="${id}"`:""} onclick="togP('${k}')"><span class="ti">${ti(ic)}</span><span class="grow">${l}</span><span class="sw2" id="sw_${k}"></span></div><div class="slot hidden" id="slot_${k}">${k=="main"?card("main","Main essay"):card(k,l).replace("pnb_slot_"+k,"pnb_"+k)}</div>`;
+ const ideasDrop=`<details class="tg tg-sub" id="tg_ideas"><summary><span style="display:flex;align-items:center;gap:10px"><span class="ti">${ti("spark")}</span><span>Ideas</span></span></summary><div class="tg-sub-body"><div class="trow" onclick="togIdeaMode('chaos')"><span class="ti">${SV(I.spark,16)}</span><span class="grow">Chaotic ideas</span><span class="sw2" id="sw_ideas_chaos"></span></div><div class="trow" onclick="togIdeaMode('struct')"><span class="ti">${SV(I.cols,16)}</span><span class="grow">Structured ideas</span><span class="sw2" id="sw_ideas_struct"></span></div><div class="slot hidden" id="slot_ideas">${card("ideas",BSV=="struct"?"Structured ideas":"Chaotic ideas").replace("pnb_slot_ideas","pnb_ideas")}</div></div></details>`;
+ return `<aside class="tools glass"><div class="ttl">Tools</div><details class="tg" id="tg_ref"><summary>References</summary>${ROWS_REF.map(x=>row(x)).join("")}</details><details class="tg" id="tg_br"><summary>Brainstorm Stuff</summary><div class="trow" onclick="togBrain()"><span class="ti">${ti("grid")}</span><span class="grow">Complete brainstorm</span><span class="sw2" id="sw_brain"></span></div>${ideasDrop}${row(["main","pen","Main essay"],"row_main")}${row(["about","user","About Me"])}</details></aside>`}
 async function essayPage(r){
  const p=P.find(x=>x.id==r.p);if(!p){location.hash="";return}
- CUR=p.id;MNT={};document.body.dataset.page="write";COMPOSE=null;BRAIN=false;BIG=null;BBIG="ideas";VED=null;ABED=false;refHTML=localStorage["ref_"+p.id]||"";
+ CUR=p.id;MNT={};document.body.dataset.page="write";COMPOSE=null;BRAIN=false;BIG=null;BBIG="ideas";VED=null;ABED=false;PS={};refHTML=localStorage["ref_"+p.id]||"";
  const t=T.find(x=>x.id==p.topic_id),sibs=t?oneEach(P.filter(x=>x.topic_id==t.id),p):[];DR=[];COM=[];
  $("#app").innerHTML=`<a class="back" href="#" onclick="location.hash='';return false">← Home</a>
  <div class="eh"><span class="ico">${icon(t?t.name:"",34)}</span><h1 class="big" style="font-size:clamp(26px,3.6vw,44px);margin:0;border-left:6px solid ${t?t.color:"#8a869f"};padding-left:12px">${esc(t?t.name:"Common App essay")}</h1>
@@ -591,20 +601,38 @@ async function essayPage(r){
  <div class="wgrid" id="wlay"><div class="wcol" id="wmain"><div id="pnb_main"></div></div><div class="bsarea hidden" id="bsarea"></div><div id="bigspot"></div>${toolsHTML()}</div>`;
  await Promise.all([run(sb.from("drafts").select("*").eq("prompt_id",p.id).order("created_at",{ascending:false})).then(d=>DR=d),run(sb.from("comments").select("*").eq("prompt_id",p.id).order("created_at")).then(c=>COM=c)]);
  if(CUR!=p.id||!$("#wlay"))return;applyPanels()}
-const BK=["ideas","ref","about"],ALLK=["ex","vers","tips","ideas","ref","about"];
+const ALLK=["ex","vers","tips","ref","ideas","about","main"];
 function syncSw(){$("#sw_cnt")?.classList.toggle("on",!HIDEC);$("#sw_com")?.classList.toggle("on",SHOWC)}
 function applyPanels(){const p=cur();if(!p||!$("#wlay"))return;
- if(BIG&&!PS[BIG])BIG=null;const sw=!BRAIN&&!!BIG,big=BRAIN?BBIG:BIG;
- $("#wlay").classList.toggle("brain",BRAIN);$("#wlay").classList.toggle("swap",sw);$("#wlay").classList.toggle("open",!BRAIN&&!sw&&ALLK.some(k=>PS[k]));$("#wmain").classList.toggle("hidden",BRAIN);$("#bsarea").classList.toggle("hidden",!BRAIN);
- if(!BRAIN&&!MNT.main){MNT.main=1;mountP("main",p)}
- ALLK.forEach(k=>{const isB=BK.includes(k),show=BRAIN?isB:!!PS[k],cd=$("#pn_"+k),slot=$("#slot_"+k),inB=BRAIN&&isB;
-  const home_=inB?$("#bsarea"):sw&&k==big?$("#bigspot"):slot;if(cd.parentNode!=home_)home_.appendChild(cd);
-  cd.classList.toggle("big",show&&k==big);const pc=$("#pc_"+k);pc.innerHTML=ti("pen",13)+(k==big?(BRAIN?"Editing here":"Swap back"):"Edit big");pc.title=k==big?"Put the essay back in the big space":"Edit this in the big space";
-  cd.classList.toggle("hidden",!show);slot.classList.toggle("hidden",!(show&&!BRAIN));cd.classList.toggle("xl",inB||cd.classList.contains("xl")&&!inB&&false||cd.dataset.xl=="1");
-  $("#sw_"+k).classList.toggle("on",inB?true:!!PS[k]);if(show&&!MNT[k]){MNT[k]=1;mountP(k,p)}});
+ if(!BRAIN&&BIG&&!PS[BIG])BIG=null;
+ if(BRAIN&&BBIG!="ideas"&&!PS[BBIG])BBIG="ideas";
+ const sw=!BRAIN&&!!BIG,big=BRAIN?BBIG:BIG;
+ $("#wlay").classList.toggle("brain",BRAIN);$("#wlay").classList.toggle("swap",sw);$("#wlay").classList.toggle("open",!BRAIN&&!sw&&ALLK.some(k=>k!="main"&&PS[k]));
+ $("#wmain").classList.toggle("hidden",BRAIN);$("#bsarea").classList.toggle("hidden",!BRAIN);
+ if(!MNT.main){MNT.main=1;mountP("main",p)}
+ const pnbMain=$("#pnb_main");
+ if(pnbMain){const mTarget=BRAIN&&(PS.main||BBIG=="main")?$("#pnb_slot_main"):$("#wmain");if(mTarget&&pnbMain.parentNode!=mTarget)mTarget.appendChild(pnbMain)}
+ ALLK.forEach(k=>{
+  const isSide=k!="main";
+  const show=BRAIN?(k==BBIG||!!PS[k]):(isSide&&!!PS[k]);
+  const cd=$("#pn_"+k),slot=$("#slot_"+k);if(!cd||!slot)return;
+  const inBig=BRAIN?k==BBIG:(sw&&k==big);
+  const home_=BRAIN?(inBig?$("#bsarea"):slot):(inBig?$("#bigspot"):slot);
+  if(cd.parentNode!=home_)home_.appendChild(cd);
+  cd.classList.toggle("big",show&&inBig);
+  const pc=$("#pc_"+k);if(pc){pc.innerHTML=ti("pen",13)+(inBig?(BRAIN&&k=="ideas"?"Editing here":"Swap back"):"Edit big");pc.title=inBig?"Swap back":"Edit this in the big space"}
+  cd.classList.toggle("hidden",!show);
+  slot.classList.toggle("hidden",!(show&&!inBig));
+  cd.classList.toggle("xl",inBig||cd.dataset.xl=="1");
+  $("#sw_"+k)?.classList.toggle("on",k=="ideas"?false:(BRAIN?show:!!PS[k]));
+  if(show&&isSide&&!MNT[k]){MNT[k]=1;mountP(k,p)}
+ });
+ const idOn=BRAIN?(BBIG=="ideas"||!!PS.ideas):!!PS.ideas;
+ $("#sw_ideas_chaos")?.classList.toggle("on",idOn&&BSV=="chaos");
+ $("#sw_ideas_struct")?.classList.toggle("on",idOn&&BSV=="struct");
  $("#sw_brain").classList.toggle("on",BRAIN);syncSw();aboutBig(big=="about"&&(BRAIN||sw));setTimeout(layoutComments,80);setTimeout(layoutComments,400)}
 let BIG=null,BBIG="ideas",VED=null,ABED=false;
-function togBig(k){if(BRAIN)BBIG=BBIG==k?"ideas":k;else BIG=BIG==k?null:k;applyPanels()}
+function togBig(k){if(BRAIN){if(BBIG==k)BBIG="ideas";else{PS[k]=true;BBIG=k}}else BIG=BIG==k?null:k;applyPanels()}
 /* About Me becomes editable while it is in the big space (same saved text as the About Me page) */
 async function aboutBig(on){if(on==ABED)return;const b=$("#pnb_about");if(!b)return;ABED=on;
  if(!on){for(const k of Object.keys(EDS))if(/^ab\d/.test(k)){const e=EDS[k];delete EDS[k];await e.destroy?.()}aboutPanel();return}
@@ -612,9 +640,10 @@ async function aboutBig(on){if(on==ABED)return;const b=$("#pnb_about");if(!b)ret
  const sync=async()=>{AB=S.map(s=>(s.head?`<p>${esc(s.raw)}</p>`:"")+s.body).join("");await sb.from("workspaces").update({about:AB}).eq("id",WS)};
  b.innerHTML=S.map((s,i)=>`<h3 style="margin-top:12px">${esc(s.title)}</h3><div class="asx" id="abx${i}"></div>`).join("");
  for(let i=0;i<S.length;i++){const host=$("#abx"+i);if(!host||!ABED)return;const ed=await mkEditor(host,{key:"about:"+WS+":"+S[i].raw.toLowerCase().replace(/\W+/g,"-"),html:S[i].body,ph:"Write here…",onHTML:async h=>{S[i].body=h;await sync()}});if(ABED&&host.isConnected)EDS["ab"+i]=ed;else ed.destroy?.()}}
-function togP(k){if(BRAIN&&BK.includes(k))return toast("Turn off Complete brainstorm to switch these separately");PS[k]=!PS[k];localStorage.ps3=JSON.stringify(PS);applyPanels()}
-function togXp(k){const cd=$("#pn_"+k);cd.dataset.xl=cd.dataset.xl=="1"?"0":"1";cd.classList.toggle("xl",cd.dataset.xl=="1"||(BRAIN&&BK.includes(k)))}
-function togBrain(){BRAIN=!BRAIN;applyPanels();toast(BRAIN?"Complete brainstorm: only Ideas, References and About Me":"Back to writing")}
+function togP(k){PS[k]=!PS[k];if(BRAIN&&!PS[k]&&BBIG==k)BBIG="ideas";if(k!="main")localStorage.ps3=JSON.stringify(PS);applyPanels()}
+function togIdeaMode(mode){if(BRAIN){BSV=mode;if(BBIG!="ideas"&&!PS.ideas)PS.ideas=true;applyPanels();if($("#chaos"))bsView(mode);return}if(PS.ideas&&BSV==mode){PS.ideas=false}else{PS.ideas=true;BSV=mode;const tb=$("#tg_br"),ti_=$("#tg_ideas");if(tb)tb.open=true;if(ti_)ti_.open=true}localStorage.ps3=JSON.stringify(PS);applyPanels();if(PS.ideas&&$("#chaos"))bsView(BSV)}
+function togXp(k){const cd=$("#pn_"+k);cd.dataset.xl=cd.dataset.xl=="1"?"0":"1";cd.classList.toggle("xl",cd.dataset.xl=="1"||(BRAIN&&k==BBIG))}
+function togBrain(){BRAIN=!BRAIN;if(BRAIN){BBIG="ideas";PS.main=false;const tb=$("#tg_br");if(tb)tb.open=true}else{BIG=null}applyPanels();toast(BRAIN?"Complete brainstorm mode — spark, Joker and exercises are on":"Back to writing")}
 function togCount(){HIDEC=!HIDEC;localStorage.hidec=HIDEC?"1":"0";document.body.classList.toggle("hide-counts",HIDEC);syncSw()}
 function togComments(){SHOWC=!SHOWC;localStorage.showc=SHOWC?"1":"0";if(!SHOWC)COMPOSE=null;syncSw();renderComments()}
 function focusMode(){if(BIG){BIG=null;applyPanels()}document.body.classList.add("focus");toast("Focus mode - press Esc to exit")}
@@ -670,7 +699,7 @@ function refPanel(){const b=$("#pnb_ref");b.innerHTML=`<select id="refsel" style
 function keepRef(h){refHTML=h;try{localStorage["ref_"+CUR]=h}catch(e){}}
 function refPanelOptions(){const s=$("#refsel");if(s){const v=s.value;s.innerHTML=refOptions();s.value=v}}
 function rf(c,v){$("#refed").focus();document.execCommand(c,false,v)}
-function openRef(v){if(!v)return;const[t,id]=[v.slice(0,1),v.slice(2)];const h=t=="d"?DR.find(x=>x.id==id)?.content:P.find(x=>x.id==id)?.content;keepRef(h||"");PS.ref=true;localStorage.ps3=JSON.stringify(PS);applyPanels();if(!$("#refed"))refPanel();$("#refed").innerHTML=refHTML;if($("#refsel"))$("#refsel").value=v}
+function openRef(v){if(!v)return;const[t,id]=[v.slice(0,1),v.slice(2)];const h=t=="d"?DR.find(x=>x.id==id)?.content:P.find(x=>x.id==id)?.content;keepRef(h||"");PS.ref=true;localStorage.ps3=JSON.stringify(PS);const tr=$("#tg_ref");if(tr)tr.open=true;applyPanels();if(!$("#refed"))refPanel();$("#refed").innerHTML=refHTML;if($("#refsel"))$("#refsel").value=v}
 async function refSave(){const h=$("#refed").innerHTML;if(!plain(h))return toast("Nothing to save");const p=cur();const r=await run(sb.from("drafts").insert({workspace_id:WS,user_id:user.id,prompt_id:p.id,content:h,word_count:wc(h),label:"from reference"}).select());if(!DR.some(x=>x.id==r[0].id))DR.unshift(r[0]);renderVers();refPanelOptions();toast("Saved as a version")}
 
 function selPopInit(){if(window._sp)return;window._sp=1;const pop=document.createElement("div");pop.id="selpop";pop.className="selpop";document.body.appendChild(pop);
@@ -977,12 +1006,12 @@ async function mountIdeas(p){const box=$("#pnb_ideas");box.innerHTML=ideasShell(
  if(CUR!=p.id||!box.isConnected){ed.destroy?.();return}EDS.ideas=ed;
  await bsLoad("bs:"+p.id);const g=await bsLoad("bs:all");
  for(const x of list(g,"inbox").filter(x=>x.pid==p.id)){addLine(x.text);bsSet("bs:all",x.id,{...x,del:1})}
- MO?.disconnect();MO=new MutationObserver(()=>{clearTimeout(MO.t);MO.t=setTimeout(gutter,250)});MO.observe($("#ideaed"),{subtree:true,childList:true,characterData:true});
- new ResizeObserver(()=>gutter()).observe($("#gwrap"));remember(p);bsView(BSV);bsRender()}
+ MO?.disconnect();MO=new MutationObserver(()=>{clearTimeout(MO.t);MO.t=setTimeout(gutter,250)});if($("#ideaed"))MO.observe($("#ideaed"),{subtree:true,childList:true,characterData:true});
+ if($("#gwrap"))new ResizeObserver(()=>gutter()).observe($("#gwrap"));remember(p);bsView(BSV);bsRender()}
 function setOpt(k,v){if(v)localStorage[k]="1";else localStorage.removeItem(k);const p=cur();
  if(k=="dock"&&$("#sparkbtn")){const b=$("#sparkbtn");b.classList.toggle("docked",v);b.innerHTML=v?SV(I.spark,15)+"Spark":BURST;b.title=`Spark a question (right-click to ${v?"float":"dock"})`}
  if(p){bsRender();if(k=="nocheck")beforeBox(p)}}
-function bsView(v){BSV=v;const c=$("#chaos"),s=$("#struct");if(!c)return;c.hidden=v!="chaos";s.hidden=v!="struct";$("#tb_chaos").classList.toggle("on",v=="chaos");$("#tb_struct").classList.toggle("on",v=="struct");if(v=="struct")structure();else gutter()}
+function bsView(v){BSV=v;const ttl=$("#pn_ideas .pnh b");if(ttl)ttl.textContent=v=="struct"?"Structured ideas":"Chaotic ideas";const idOn=BRAIN?(BBIG=="ideas"||!!PS.ideas):!!PS.ideas;$("#sw_ideas_chaos")?.classList.toggle("on",idOn&&v=="chaos");$("#sw_ideas_struct")?.classList.toggle("on",idOn&&v=="struct");const c=$("#chaos"),s=$("#struct");if(!c)return;c.hidden=v!="chaos";s.hidden=v!="struct";$("#tb_chaos")?.classList.toggle("on",v=="chaos");$("#tb_struct")?.classList.toggle("on",v=="struct");if(v=="struct")structure();else gutter()}
 function bsRender(){if(!$("#tray"))return;tray();gutter();if(BSV=="struct"&&!$("#struct").contains(document.activeElement))structure()}
 function addLine(text){const ed=EDS.ideas;if(!ed)return;
  if(ed.quill){const q=ed.quill;let i=0;if(q.getText().trim()){i=q.getLength()-1;if(q.getText(i-1,1)!="\n"){q.insertText(i,"\n","user");i++}}q.insertText(i,text,"user");q.formatLine(i,1,"list","bullet","user")}
