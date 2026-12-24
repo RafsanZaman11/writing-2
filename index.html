@@ -193,6 +193,12 @@ body[data-page=write] .wgrid{margin-top:6px;gap:16px}
 .paper .ql-editor,.paper .basic{padding:36px 8%;min-height:max(560px,calc(100vh - 270px))!important;font-size:var(--fs,19px)}
 .pwrap .paper{min-height:max(560px,calc(100vh - 270px))}
 .cmcol{width:290px}
+.wgrid .tools,.wgrid .wcol{transition:width .25s,flex-basis .25s}
+.wgrid.open .wcol{flex:0 0 calc(65% - 9px)}
+.wgrid.open .tools{width:calc(35% - 9px)}
+.wgrid.open .pn.cream .pnb{max-height:calc(100vh - 330px);min-height:200px}
+.wgrid.open .pn.cream.xl .pnb{max-height:calc(100vh - 150px)}
+@media(max-width:1000px){.wgrid.open .wcol,.wgrid.open .tools{flex:none;width:100%}}
 </style></head><body>
 <canvas id="bg"></canvas><div class="veil"></div><canvas id="cv"></canvas><div id="toast"></div>
 <div id="modal"><div class="box"><h2 id="mt" style="margin:8px 0">Essay submitted</h2><p id="mmsg" class="mut"></p><button class="btn solid" onclick="closeM()">Keep going</button></div></div>
@@ -460,7 +466,7 @@ async function pickCA(i){const p=cur();p.pick_group=String(i);p.question=CAP[i-1
 const BK=["ideas","ref","about"],ALLK=["ex","vers","tips","ideas","ref","about"];
 function syncSw(){$("#sw_cnt")?.classList.toggle("on",!HIDEC);$("#sw_com")?.classList.toggle("on",SHOWC)}
 function applyPanels(){const p=cur();if(!p||!$("#wlay"))return;
- $("#wlay").classList.toggle("brain",BRAIN);$("#wmain").classList.toggle("hidden",BRAIN);$("#bsarea").classList.toggle("hidden",!BRAIN);
+ $("#wlay").classList.toggle("brain",BRAIN);$("#wlay").classList.toggle("open",!BRAIN&&ALLK.some(k=>PS[k]));$("#wmain").classList.toggle("hidden",BRAIN);$("#bsarea").classList.toggle("hidden",!BRAIN);
  if(!BRAIN&&!MNT.main){MNT.main=1;mountP("main",p)}
  ALLK.forEach(k=>{const isB=BK.includes(k),show=BRAIN?isB:!!PS[k],cd=$("#pn_"+k),slot=$("#slot_"+k),inB=BRAIN&&isB;
   if(inB){if(cd.parentNode!=$("#bsarea"))$("#bsarea").appendChild(cd)}else if(cd.parentNode!=slot)slot.appendChild(cd);
