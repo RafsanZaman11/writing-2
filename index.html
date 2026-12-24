@@ -126,6 +126,73 @@ h2{margin-top:56px}
 .pn .aprev{max-height:60vh!important;overflow:auto;margin-top:12px}
 .agrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;align-items:start}.agrid .aboutPg .ql-editor,.agrid .aboutPg .basic{min-height:150px}.asc h3{margin:0 0 8px;color:#c9b6ff;letter-spacing:.06em}@media(max-width:900px){.agrid{grid-template-columns:1fr}}
 .apg{max-width:960px;margin:0 auto}.apg .asc{margin-top:16px}.apg .aboutPg .ql-editor,.apg .aboutPg .basic{min-height:90px}.stb{position:sticky;top:10px;z-index:6;margin-top:16px;padding:10px 14px}
+
+.wgrid{display:flex;gap:18px;align-items:flex-start;margin-top:14px}.wcol{flex:1;min-width:0}.wcol.hidden,.bsarea.hidden{display:none}
+.bsarea{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.tools{width:292px;flex:none;position:sticky;top:12px;padding:14px 14px 10px;border-radius:22px;max-height:calc(100vh - 24px);overflow:auto}
+.ttl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.tg{margin-top:6px}.tg summary{cursor:pointer;font-size:13.5px;padding:8px 4px;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center}.tg summary::-webkit-details-marker{display:none}
+.tg summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:.2s;margin-right:4px;opacity:.7}.tg[open] summary::after{transform:rotate(225deg)}
+.trow{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:12px;cursor:pointer;font-size:13.5px;user-select:none}.trow:hover{background:rgba(255,255,255,.07)}
+.ti{display:inline-grid;place-items:center;color:#e3dcff;opacity:.9}
+.sw2{position:relative;width:34px;height:20px;border-radius:20px;background:#6a6684;flex:none;transition:.2s;cursor:pointer}
+.sw2::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.sw2.on{background:#2fcf84}.sw2.on::after{left:16px}
+.slot{padding:2px 0 8px}.slot.hidden{display:none}
+.swrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.swl{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-size:13px;padding:5px 12px 5px 10px;border-radius:99px;border:1px solid var(--bd);background:rgba(255,255,255,.05);user-select:none}
+.under .meter{margin-top:6px;padding-top:6px}
+.pn.cream{background:#fbf9f4;color:#201c2c;border-radius:18px;padding:12px 14px;box-shadow:0 14px 40px rgba(0,0,0,.35);min-width:0;flex:none}
+.pn.cream.hidden{display:none}
+.pnh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px}.pnh b{font-weight:600;letter-spacing:.02em}
+.xp{border:1px solid #d7d0bd;background:#fff;color:#4a4463;border-radius:9px;width:28px;height:26px;display:grid;place-items:center;cursor:pointer}
+.pn.cream .pnb{max-height:250px;overflow:auto}.pn.cream.xl .pnb{max-height:76vh}
+.cream .mut{color:#706a86}.cream .note{background:#fff4dc;border-color:#f0d9a5;color:#4a3a14}
+.cream input,.cream select,.cream textarea{background:#fff;color:#201c2c;border:1px solid #ddd6c4}
+.cream .btn{color:#201c2c;border-color:#bfb8a4}.cream .btn:hover{background:#efe9da;border-color:#8b6bff}.cream .btn.solid{color:#fff;border:0}
+.cream .btn.red{color:#b0344d;border-color:#e3b3bd}
+.cream .tb{background:#1d1840;padding:6px;border-radius:12px;margin-bottom:8px}
+.cream .ql-editor,.cream .basic{background:#fff;color:#201c2c;border-radius:12px;padding:12px 14px;min-height:170px;font:15px/1.7 Georgia,serif;outline:none;border:1px solid #e6e0cf}
+.cream .ql-editor.ql-blank::before{color:#9b95ad}
+.cream .cm{border-bottom:1px solid #e6e0cf}.cream .l li{color:#201c2c}.cream h3{color:#201c2c}.cream details summary{color:#4a4463}
+.cream .refed{border:1px solid #e6e0cf;background:#fff}
+.cream .aprev{color:#201c2c;max-height:none!important;overflow:visible;margin-top:10px}.cream .aprev:not(.open)::after{display:none}
+.cream .asec{border-color:#e6e0cf}.cream .asec:not(.nohead)>:first-child{color:#6a4fd1}
+.cream .chips .pill{color:#3a345a;border-color:#cfc8b6;background:#fff}.cream .chips .pill.on{background:#e6dcff;border-color:#8b6bff;color:#201c2c}
+.cream .pen{border-color:#cfc8b6;color:#4a4463}
+.exed{min-height:150px;white-space:pre-wrap;font:14.5px/1.7 Georgia,serif;outline:none;background:#fff;border:1px solid #e6e0cf;border-radius:12px;padding:12px 14px}
+.exed:empty::before{content:attr(data-ph);color:#9b95ad}
+.vt{margin:0 0 4px!important;font-weight:600;padding:6px 10px!important}
+.pwrap{position:relative;display:flex;align-items:flex-start}.pwrap .paper{flex:1;min-width:0}
+.cmcol{display:none;position:relative;width:310px;flex:none;margin-left:34px;align-self:stretch}.pwrap.cm-on .cmcol{display:block}
+.cmsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.cmhead{position:absolute;left:0;right:0;top:0;display:flex;gap:6px;align-items:center}.cmhead input{margin:0;padding:8px 12px;font-size:13px}
+.ccard{position:absolute;left:0;right:0;background:#fbf9f4;color:#201c2c;border-radius:16px;padding:10px 12px;box-shadow:0 10px 28px rgba(0,0,0,.38);font-size:13px;transition:top .25s}.ccard.res{opacity:.55}
+.chd{display:flex;align-items:center;gap:7px;margin-bottom:4px}.av{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:11px;font-weight:700;flex:none}
+.ccard .mut{color:#7a748f;font-size:11.5px}.cb{line-height:1.5}.rep{margin:6px 0 0 10px;padding-left:8px;border-left:2px solid #e3dcc9}
+.crow{display:flex;gap:5px;margin-top:8px}.crow input{margin:0;padding:5px 10px;font-size:12px;background:#fff;color:#201c2c;border:1px solid #ddd6c4}
+.ck{border:1px solid #cfc8b6;background:#fff;border-radius:50%;width:26px;height:26px;cursor:pointer;color:#2c7a58;flex:none}.ck.x{color:#b0344d}
+.cq{color:#9a6b00;font-size:12px;margin-bottom:6px;font-style:italic}.ccard textarea{width:100%;min-height:62px;margin-bottom:6px;font-size:13px;background:#fff;color:#201c2c;border:1px solid #ddd6c4}
+::highlight(cmq){background-color:rgba(255,214,102,.6);color:inherit}
+.selpop{position:fixed;z-index:70;display:none;gap:2px;background:#15112e;border:1px solid rgba(255,255,255,.28);border-radius:13px;padding:4px;box-shadow:0 14px 34px rgba(0,0,0,.55)}.selpop.show{display:flex}
+.selpop button{display:flex;align-items:center;gap:6px;background:transparent;border:0;color:#fff;font:inherit;font-size:12.5px;padding:7px 11px;border-radius:9px;cursor:pointer}.selpop button:hover{background:rgba(255,255,255,.14)}
+.selpop .stat{padding:7px 12px;font-size:12.5px;display:flex;gap:10px;align-items:center}.selpop .mut{color:#b9b3d6;font-size:12px}
+.focus .tools,.focus .cmcol,.focus .cmsvg,.focus .under,.focus .pstrip,.focus .rail{display:none!important}.focus .wgrid{justify-content:center}.focus .wcol{max-width:900px}
+@media(max-width:1000px){.wgrid{flex-direction:column}.tools{width:100%;position:static;max-height:none}.pwrap{flex-direction:column}.cmcol{width:100%;margin:12px 0 0;min-height:200px}}
+
+body[data-page=write] main{max-width:1600px;padding:0 24px}
+body[data-page=write] .back{display:inline-block;margin-top:4px}
+body[data-page=write] .eh{margin:2px 0 4px}
+body[data-page=write] .eh .big{font-size:clamp(24px,2.8vw,34px)!important}
+body[data-page=write] .eh .ico svg{width:26px;height:26px}
+body[data-page=write] .eh .ico{width:42px!important;height:42px!important;border-radius:13px!important}
+body[data-page=write] .pstrip{margin:4px 0;padding:4px 0 4px 14px}
+body[data-page=write] .ptxt{font-size:14px;margin:3px 0 2px}
+body[data-page=write] .wgrid{margin-top:6px;gap:16px}
+.tools{width:250px}
+.paper .ql-editor,.paper .basic{padding:36px 8%;min-height:max(560px,calc(100vh - 270px))!important;font-size:var(--fs,19px)}
+.pwrap .paper{min-height:max(560px,calc(100vh - 270px))}
+.cmcol{width:290px}
 </style></head><body>
 <canvas id="bg"></canvas><div class="veil"></div><canvas id="cv"></canvas><div id="toast"></div>
 <div id="modal"><div class="box"><h2 id="mt" style="margin:8px 0">Essay submitted</h2><p id="mmsg" class="mut"></p><button class="btn solid" onclick="closeM()">Keep going</button></div></div>
@@ -154,8 +221,8 @@ const BASE=["Brainstorm ideas","Outline the structure","Write first draft","Revi
 const COLORS=["#ff8a4c","#ff6b8b","#ff4fa3","#d94bd8","#8b6bff","#4aa8ff","#2fd4c4"];
 const HL=["#fff176","#ffb3d1","#a5f3c9","#a9d6ff"];
 let sb,user,WS=null,AB="",U=[],T=[],P=[],M=[],COM=[],DR=[],EDS={},CUR=null,LIBOK=false,RT=null,starting=false,again=false,sentT=null;
-let PS=JSON.parse(localStorage.ps2||'{"ex":false,"ideas":false,"about":false,"ref":false,"com":false,"tips":false,"vers":false,"sent":false}');
-let BRAIN=false,HIDEC=localStorage.hidec=="1",CALM=localStorage.calm=="1",fs=+(localStorage.fs||18),region=null,ucTab="all",refHTML="",refSrc="";
+let PS=JSON.parse(localStorage.ps3||'{"ex":false,"vers":false,"tips":false,"ideas":false,"ref":false,"about":false}');
+let BRAIN=false,HIDEC=localStorage.hidec=="1",CALM=localStorage.calm=="1",fs=+(localStorage.fs||19),region=null,ucTab="all",refHTML="",refSrc="";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",3400)};
@@ -283,7 +350,7 @@ async function mkCollab(ed){const o=ed.o,{Y,Quill,QuillBinding,QuillCursors,Awar
  ed.destroy=async()=>{dead=true;clearTimeout(tm2);clearTimeout(tm1);const h=q.root.innerHTML;if(h!=last)o.onHTML&&o.onHTML(h);await save();try{bind.destroy();aw.destroy();sb.removeChannel(ch)}catch(e){}};
  o.onChange&&o.onChange(q.root.innerHTML);last=q.root.innerHTML}
 function cleanup(){for(const k in EDS){try{EDS[k].destroy&&EDS[k].destroy()}catch(e){}}EDS={};clearInterval(sentT);document.body.dataset.page=""}
-const tbHTML=k=>`<div class="tb"><button onclick="EDS['${k}']?.fmt('bold')"><b>B</b></button><button onclick="EDS['${k}']?.fmt('italic')"><i>I</i></button><button onclick="EDS['${k}']?.fmt('underline')"><u>U</u></button><button onclick="EDS['${k}']?.fmt('ul')">•</button><button onclick="EDS['${k}']?.fmt('undo')">↶</button><button onclick="EDS['${k}']?.fmt('redo')">↷</button><span class="mut" style="margin:0 2px">Highlight</span>${HL.map(c=>`<button class="sw" title="Highlight" style="background:${c}" onclick="EDS['${k}']?.fmt('hl','${c}')"></button>`).join("")}<button onclick="EDS['${k}']?.fmt('hl',false)" title="Remove highlight">✕</button><span style="flex:1"></span><button onclick="fsz(-1)">A−</button><button onclick="fsz(1)">A+</button></div>`;
+const tbHTML=k=>`<div class="tb"><button onclick="EDS['${k}']?.fmt('bold')"><b>B</b></button><button onclick="EDS['${k}']?.fmt('italic')"><i>I</i></button><button onclick="EDS['${k}']?.fmt('underline')"><u>U</u></button><button onclick="EDS['${k}']?.fmt('ul')">•</button><button onclick="EDS['${k}']?.fmt('undo')">↶</button><button onclick="EDS['${k}']?.fmt('redo')">↷</button><span class="mut" style="margin:0 2px">Highlight</span>${HL.map(c=>`<button class="sw" title="Highlight" style="background:${c}" onclick="EDS['${k}']?.fmt('hl','${c}')"></button>`).join("")}<button onclick="EDS['${k}']?.fmt('hl',false)" title="Remove highlight">✕</button><span style="flex:1"></span><button onclick="fsz(-1)">A−</button><button onclick="fsz(1)">A+</button>${k=="main"?`<button onclick="focusMode()" title="Focus mode" style="display:inline-flex;align-items:center;padding:4px 8px">${ti("focus",15)}</button>`:""}</div>`;
 
 /* ---------- router & nav ---------- */
 const cur=()=>P.find(x=>x.id==CUR);
@@ -365,51 +432,64 @@ function venn(){const names=Object.keys(VL.circles);const have=names.filter(n=>U
  return svg+lg+det}
 
 /* ---------- ESSAY PAGE ---------- */
-const PANELS=[["ex","","Example"],["ideas","","Ideas"],["about","","About Me"],["ref","","Reference"],["com","","Comments"],["tips","","Do's & don'ts"],["vers","","Versions"],["sent","","Sentences"]];
+const TIP={file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',tip:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',spark:'<path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z"/>',book:'<path d="M3 5a2 2 0 0 1 2-2h6v16H5a2 2 0 0 0-2 2zM21 5a2 2 0 0 0-2-2h-6v16h6a2 2 0 0 1 2 2z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',msg:'<path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5A8 8 0 1 1 21 12z"/>',hash:'<path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/>',focus:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',expand:'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>'};
+function ti(n,s){return `<svg viewBox="0 0 24 24" width="${s||18}" height="${s||18}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${TIP[n]}</svg>`}
+const ROWS_REF=[["ex","file","Examples"],["vers","clock","Versions"],["tips","tip","Tips"]],ROWS_BR=[["ideas","spark","Ideas"],["ref","book","References"],["about","user","About Me"]];
+let SHOWC=localStorage.showc=="1",COMPOSE=null,LTm=null,exT=null;
 let MNT={},PFULL=false;
 function headHTML(p){const u=uni(p.university_id),c=(T.find(x=>x.id==p.topic_id)||{}).color||"#a98bff";return `<div class="pstrip" style="--c:${c}"><div class="row sp"><b style="font-weight:500">${esc(u.name)} · ${esc(p.title.replace(/^[^:]+:\s*/,""))}</b><div class="row"><span class="pill">${lim(p)}</span>${u.deadline?`<span class="pill">Due ${u.deadline}</span>`:""}${p.optional?'<span class="pill">optional</span>':""}</div></div>
  <div class="ptxt ${PFULL?"":"clamp"}">${esc(p.question)}</div><div class="row sp"><a href="#" class="mut" onclick="togPrompt();return false">${PFULL?"Hide full prompt":"Show full prompt"}</a><span class="mut"><span id="pres"></span>${p.updated_by?`edited by ${esc(p.updated_by)}${p.updated_at?" · "+new Date(p.updated_at).toLocaleString():""}`:""}</span></div></div>`}
 function togPrompt(){PFULL=!PFULL;refreshHead()}
 function refreshHead(){const p=cur();if(p&&$("#headbox"))$("#headbox").innerHTML=headHTML(p)}
+function card(k,t){return `<div class="pn cream hidden" id="pn_${k}"><div class="pnh"><b>${t}</b><button class="xp" onclick="togXp('${k}')" title="Expand or shrink">${ti("expand",14)}</button></div><div id="pnb_${k}" class="pnb"></div></div>`}
+function toolsHTML(){const row=([k,ic,l])=>`<div class="trow" onclick="togP('${k}')"><span class="ti">${ti(ic)}</span><span class="grow">${l}</span><span class="sw2" id="sw_${k}"></span></div><div class="slot hidden" id="slot_${k}">${card(k,l)}</div>`;
+ return `<aside class="tools glass"><div class="ttl">Tools</div><details open class="tg"><summary>References</summary>${ROWS_REF.map(row).join("")}</details><details open class="tg"><summary>Brainstorm Stuff</summary><div class="trow" onclick="togBrain()"><span class="ti">${ti("grid")}</span><span class="grow">Complete brainstorm</span><span class="sw2" id="sw_brain"></span></div>${ROWS_BR.map(row).join("")}</details></aside>`}
 async function essayPage(r){
  const p=P.find(x=>x.id==r.p);if(!p){location.hash="";return}
- CUR=p.id;MNT={};document.body.dataset.page="write";
- const t=T.find(x=>x.id==p.topic_id),info=t?TI(t.name):{icon:""},sibs=t?P.filter(x=>x.topic_id==t.id):[];DR=[];COM=[];
+ CUR=p.id;MNT={};document.body.dataset.page="write";COMPOSE=null;BRAIN=false;
+ const t=T.find(x=>x.id==p.topic_id),sibs=t?P.filter(x=>x.topic_id==t.id):[];DR=[];COM=[];
  $("#app").innerHTML=`<a class="back" href="#" onclick="location.hash='';return false">← Home</a>
  <div class="eh"><span class="ico">${icon(t?t.name:"",34)}</span><h1 class="big" style="font-size:clamp(26px,3.6vw,44px);margin:0;color:${t?t.color:"#fff"}">${esc(t?t.name:"Common App essay")}</h1>
  ${sibs.length>1?`<div class="row tabsrow" style="margin-left:18px">${sibs.map(x=>`<span class="pill ${x.id==p.id?"on":""} ${x.submitted?"done":""}" onclick="openP('${x.id}')">${x.submitted?"✓ ":""}${esc(uni(x.university_id).name)}${x.optional?"*":""}</span>`).join("")}</div>`:""}</div>
  ${isCA(p)?`<div class="grid" style="margin:10px 0">${CAP.map((c,i)=>`<div class="cardsel ${p.pick_group==String(i+1)?"on":""}" onclick="pickCA(${i+1})"><b>${i+1}.</b> ${esc(c)}</div>`).join("")}</div>`:""}
  <div id="headbox">${headHTML(p)}</div>
- <div class="wlay" id="wlay"><div class="wmain" id="wmain"><div id="pnb_main"></div></div>
- <div class="wside" id="wside">${PANELS.map(([k,i,l])=>`<div class="pn hidden" id="pn_${k}"><h4>${l}<button onclick="togP('${k}')">×</button></h4><div id="pnb_${k}"></div></div>`).join("")}</div>
- <div class="dock">${PANELS.map(([k,i,l])=>`<button id="dk_${k}" onclick="togP('${k}')" title="${l}"><small>${l.replace("Do's & don'ts","Tips")}</small></button>`).join("")}<hr><button id="dk_brain" onclick="togBrain()" title="Brainstorm mode"><small>Brainstorm</small></button><button id="dk_cnt" onclick="togCount()" title="Show or hide counters"><small>Counter</small></button><button onclick="document.body.classList.add('focus');toast('Focus mode - press Esc to exit')" title="Focus"><small>Focus</small></button></div></div>`;
+ <div class="wgrid" id="wlay"><div class="wcol" id="wmain"><div id="pnb_main"></div></div><div class="bsarea hidden" id="bsarea"></div>${toolsHTML()}</div>`;
  await Promise.all([run(sb.from("drafts").select("*").eq("prompt_id",p.id).order("created_at",{ascending:false})).then(d=>DR=d),run(sb.from("comments").select("*").eq("prompt_id",p.id).order("created_at")).then(c=>COM=c)]);
  if(CUR!=p.id||!$("#wlay"))return;applyPanels()}
 async function pickCA(i){const p=cur();p.pick_group=String(i);p.question=CAP[i-1];await run(sb.from("prompts").update({pick_group:p.pick_group,question:p.question}).eq("id",p.id));$$(".cardsel").forEach((e,j)=>e.classList.toggle("on",j==i-1));refreshHead()}
-const vis=k=>BRAIN?(k=="ideas"||k=="about"||!!PS[k]):!!PS[k];
+const BK=["ideas","ref","about"],ALLK=["ex","vers","tips","ideas","ref","about"];
+function syncSw(){$("#sw_cnt")?.classList.toggle("on",!HIDEC);$("#sw_com")?.classList.toggle("on",SHOWC)}
 function applyPanels(){const p=cur();if(!p||!$("#wlay"))return;
- $("#wlay").classList.toggle("brain",BRAIN);$("#wmain").classList.toggle("hidden",BRAIN);if(!BRAIN&&!MNT.main){MNT.main=1;mountP("main",p)}
- let any=false;PANELS.forEach(([k])=>{const v=vis(k);any=any||v;$("#pn_"+k).classList.toggle("hidden",!v);$("#dk_"+k)?.classList.toggle("on",v);if(v&&!MNT[k]){MNT[k]=1;mountP(k,p)}});
- $("#dk_brain").classList.toggle("on",BRAIN);$("#wside").classList.toggle("empty",!any);$("#dk_cnt").classList.toggle("on",!HIDEC);
- clearInterval(sentT);if(vis("sent"))sentT=setInterval(renderSent,2500)}
-function togP(k){PS[k]=!PS[k];localStorage.ps2=JSON.stringify(PS);applyPanels()}
-function togBrain(){BRAIN=!BRAIN;applyPanels();toast(BRAIN?"Brainstorm mode: Ideas and About Me. Reference, comments and the example can stay open.":"Back to writing")}
-function togCount(){HIDEC=!HIDEC;localStorage.hidec=HIDEC?"1":"0";document.body.classList.toggle("hide-counts",HIDEC);$("#dk_cnt")?.classList.toggle("on",!HIDEC)}
+ $("#wlay").classList.toggle("brain",BRAIN);$("#wmain").classList.toggle("hidden",BRAIN);$("#bsarea").classList.toggle("hidden",!BRAIN);
+ if(!BRAIN&&!MNT.main){MNT.main=1;mountP("main",p)}
+ ALLK.forEach(k=>{const isB=BK.includes(k),show=BRAIN?isB:!!PS[k],cd=$("#pn_"+k),slot=$("#slot_"+k),inB=BRAIN&&isB;
+  if(inB){if(cd.parentNode!=$("#bsarea"))$("#bsarea").appendChild(cd)}else if(cd.parentNode!=slot)slot.appendChild(cd);
+  cd.classList.toggle("hidden",!show);slot.classList.toggle("hidden",!(show&&!BRAIN));cd.classList.toggle("xl",inB||cd.classList.contains("xl")&&!inB&&false||cd.dataset.xl=="1");
+  $("#sw_"+k).classList.toggle("on",inB?true:!!PS[k]);if(show&&!MNT[k]){MNT[k]=1;mountP(k,p)}});
+ $("#sw_brain").classList.toggle("on",BRAIN);syncSw();setTimeout(layoutComments,80)}
+function togP(k){if(BRAIN&&BK.includes(k))return toast("Turn off Complete brainstorm to switch these separately");PS[k]=!PS[k];localStorage.ps3=JSON.stringify(PS);applyPanels()}
+function togXp(k){const cd=$("#pn_"+k);cd.dataset.xl=cd.dataset.xl=="1"?"0":"1";cd.classList.toggle("xl",cd.dataset.xl=="1"||(BRAIN&&BK.includes(k)))}
+function togBrain(){BRAIN=!BRAIN;applyPanels();toast(BRAIN?"Complete brainstorm: only Ideas, References and About Me":"Back to writing")}
+function togCount(){HIDEC=!HIDEC;localStorage.hidec=HIDEC?"1":"0";document.body.classList.toggle("hide-counts",HIDEC);syncSw()}
+function togComments(){SHOWC=!SHOWC;localStorage.showc=SHOWC?"1":"0";if(!SHOWC)COMPOSE=null;syncSw();renderComments()}
+function focusMode(){document.body.classList.add("focus");toast("Focus mode - press Esc to exit")}
 async function mountP(k,p){
  if(k=="main")await mountBlock($("#pnb_main"),p,"main");
- else if(k=="ideas"){$("#pnb_ideas").innerHTML=tbHTML("ideas")+'<div id="ideaed"></div><div class="mut" style="margin-top:6px">Rough thoughts for this essay. Shared and saved live.</div>';EDS.ideas=await mkEditor($("#ideaed"),{key:"ideas:"+p.id,html:p.ideas||"",ph:"Dump ideas, memories, phrases, half-sentences…",dark:true,onHTML:async h=>{p.ideas=h;await sb.from("prompts").update({ideas:h}).eq("id",p.id)}})}
- else if(k=="about")aboutPanel()
- else if(k=="ex"){const n=p.example?p.example.trim().split(/\s+/).length:0;$("#pnb_ex").innerHTML=p.example?`<div class="sample">${esc(p.example)}</div><p class="mut">${n} words${p.max_limit&&p.unit=="words"&&n>p.max_limit?` · <span class="bad">over this prompt's ${p.max_limit}-word limit</span>`:""}. Inspiration only - keep your own voice.</p>`:'<p class="mut">No sample essay is available for this prompt.</p>'}
- else if(k=="ref")refPanel();else if(k=="com")renderComments();else if(k=="tips")renderTips();else if(k=="vers")renderVers();else if(k=="sent")renderSent()}
+ else if(k=="ideas"){$("#pnb_ideas").innerHTML=tbHTML("ideas")+'<div id="ideaed"></div>';EDS.ideas=await mkEditor($("#ideaed"),{key:"ideas:"+p.id,html:p.ideas||"",ph:"Dump ideas, memories, phrases, half-sentences…",onHTML:async h=>{p.ideas=h;await sb.from("prompts").update({ideas:h}).eq("id",p.id)}})}
+ else if(k=="about")aboutPanel();
+ else if(k=="ex"){$("#pnb_ex").innerHTML=`<div id="exed" class="exed" contenteditable="true" data-ph="Paste or write a sample essay here. Everyone on the team can edit it." oninput="exSave()">${esc(p.example||"")}</div><div class="mut" id="exmeta"></div>`;exMeta()}
+ else if(k=="ref")refPanel();else if(k=="tips")renderTips();else if(k=="vers")renderVers()}
+function exMeta(){const e=$("#exed"),m=$("#exmeta");if(!e||!m)return;const t=e.innerText.trim(),n=t?t.split(/\s+/).length:0,p=cur();m.innerHTML=`${n} words${p&&p.max_limit&&p.unit=="words"&&n>p.max_limit?` · <span class="bad">over this prompt's ${p.max_limit}-word limit</span>`:""} · editable, saved for everyone`}
+function exSave(){exMeta();clearTimeout(exT);exT=setTimeout(async()=>{const p=cur(),e=$("#exed");if(!p||!e)return;p.example=e.innerText;await sb.from("prompts").update({example:p.example}).eq("id",p.id)},800)}
 async function mountBlock(host,p,key){
- host.innerHTML=tbHTML(key)+`<div class="paper"><div id="eh_${key}" style="--fs:${fs}px"></div></div><div class="meter"><div class="mring" id="mr_${key}"><div id="mrt_${key}"></div></div><div class="grow"><div class="cnt" id="cn_${key}"></div><div class="mut" id="sv_${key}">Saved ✓</div><div class="mut sel" id="sel_${key}"></div></div><span class="row" id="act_${key}"></span></div>`;
+ host.innerHTML=key=="main"?tbHTML(key)+`<div class="pwrap" id="pwrap"><div class="paper"><div id="eh_main" style="--fs:${fs}px"></div></div><div class="cmcol" id="cmcol"></div><svg class="cmsvg" id="cmsvg"></svg></div><div class="under"><div class="swrow"><div class="swl" onclick="togCount()"><span class="ti">${ti("hash",16)}</span>Word counter<span class="sw2" id="sw_cnt"></span></div><div class="swl" onclick="togComments()"><span class="ti">${ti("msg",16)}</span>Comments<span class="sw2" id="sw_com"></span></div></div><div class="meter"><div class="mring" id="mr_${key}"><div id="mrt_${key}"></div></div><div class="grow"><div class="cnt" id="cn_${key}"></div><div class="mut" id="sv_${key}">Saved ✓</div><div class="mut sel" id="sel_${key}"></div></div><span class="row" id="act_${key}"></span></div></div>`:tbHTML(key)+`<div class="paper"><div id="eh_${key}" style="--fs:${fs}px"></div></div><div class="meter"><div class="mring" id="mr_${key}"><div id="mrt_${key}"></div></div><div class="grow"><div class="cnt" id="cn_${key}"></div><div class="mut" id="sv_${key}">Saved ✓</div><div class="mut sel" id="sel_${key}"></div></div><span class="row" id="act_${key}"></span></div>`;
  const ed=await mkEditor($("#eh_"+key),{key:"main:"+p.id,html:p.content,ph:"Start writing here… everything saves automatically.",readOnly:p.submitted,
-  onChange:h=>{p.content=h;updAll();$("#sv_"+key)&&($("#sv_"+key).textContent="Saving…")},
+  onChange:h=>{p.content=h;updAll();clearTimeout(LTm);LTm=setTimeout(layoutComments,250);$("#sv_"+key)&&($("#sv_"+key).textContent="Saving…")},
   onHTML:async h=>{p.content=h;p.updated_by=me();p.updated_at=new Date().toISOString();const{error}=await sb.from("prompts").update({content:h,updated_by:p.updated_by,updated_at:p.updated_at}).eq("id",p.id);$("#sv_"+key)&&($("#sv_"+key).textContent=error?"Not saved ":"Saved ✓")},
   onSel:t=>{const e=$("#sel_"+key);if(e)e.textContent=t?`Selected: ${t.trim().split(/\s+/).length} words · ${t.length} characters`:"";const q=$("#cselq");if(q&&key=="main")q.textContent=t?`"${t.slice(0,80)}"`:"No selection (general comment)"},
   onPresence:n=>{const e=$("#pres");if(e&&key=="main")e.innerHTML=n.length?`<span style="color:#4be3a8">● ${esc(n.join(", "))} here now</span> · `:""}});
- ed.p=p;EDS[key]=ed;updCnt(key,p);updAct(key,p)}
-function fsz(d,key){fs=Math.min(26,Math.max(14,fs+d*2));localStorage.fs=fs;$$(".paper > div").forEach(e=>e.style.setProperty("--fs",fs+"px"))}
+ ed.p=p;EDS[key]=ed;updCnt(key,p);updAct(key,p);if(key=="main"){syncSw();renderComments();selPopInit()}}
+function fsz(d,key){fs=Math.min(26,Math.max(14,fs+d*2));localStorage.fs=fs;$$(".paper > div").forEach(e=>e.style.setProperty("--fs",fs+"px"));setTimeout(layoutComments,60)}
 function updAll(){for(const k in EDS)if(EDS[k].p)updCnt(k,EDS[k].p)}
 function updCnt(key,p){const c=$("#cn_"+key);if(!c)return;const n=n_(p),max=p.max_limit,min=p.min_limit,pr=n?problem(p):"",over=(max&&n>max)||(p.shared_limit&&ucTotal()>p.shared_limit);
  const cls=over?"bad":min&&n<min?"warn":n?"good":"mut";
@@ -434,7 +514,6 @@ async function addDD(k,id){const v=$("#"+id).value.trim();if(!v)return;const p=c
 async function rmItem(k,i){const p=cur();p[k].splice(i,1);await run(sb.from("prompts").update({[k]:p[k]}).eq("id",p.id));renderTips()}
 function mainHTML(p){return EDS.main?EDS.main.getHTML():p.content}
 async function saveVersion(label){const p=cur();const r=await run(sb.from("drafts").insert({workspace_id:WS,user_id:user.id,prompt_id:p.id,content:mainHTML(p),word_count:wc(mainHTML(p)),label:label||null}).select());if(!DR.some(x=>x.id==r[0].id))DR.unshift(r[0]);toast("Version saved");renderVers();refPanelOptions()}
-function renderVers(){const b=$("#pnb_vers");if(!b)return;b.innerHTML=`<button class="btn sm" onclick="saveVersion('')"> Save a version now</button><p class="mut">Versions are separate snapshots. Open one in Reference to read or edit from it, or restore it to the main text.</p>${DR.map(x=>`<div class="cm"><b style="font-weight:500">${new Date(x.created_at).toLocaleString()}</b> · ${x.word_count} words ${x.label?`<span class="pill">${esc(x.label)}</span>`:""}<div class="mut" style="margin:4px 0">${esc(plain(x.content).slice(0,110))}…</div><button class="btn sm" onclick="openRef('d:${x.id}')">Open in reference</button> <button class="btn sm" onclick="restoreV('${x.id}')">Restore to main</button> <button class="btn sm red" onclick="delV('${x.id}')">Delete</button></div>`).join("")||'<p class="mut">No versions yet.</p>'}`}
 async function restoreV(id){const d=DR.find(x=>x.id==id);loadIntoMain(d.content)}
 async function delV(id){await run(sb.from("drafts").delete().eq("id",id));DR=DR.filter(x=>x.id!=id);renderVers();refPanelOptions()}
 async function loadIntoMain(html){const p=cur();if(!EDS.main)return toast("Leave brainstorm mode first - the main text isn't open");if(p.submitted)return toast("Re-open the essay first");if(!confirm("Replace the main text with this? A version of your current text is saved first."))return;await saveVersion("before load");EDS.main.setHTML(html);toast("Loaded into the main text")}
@@ -443,20 +522,54 @@ function refOptions(){const p=cur(),sib=P.filter(x=>x.id!=p.id&&x.topic_id&&x.to
 function refPanel(){const b=$("#pnb_ref");b.innerHTML=`<select id="refsel" style="width:100%" onchange="openRef(this.value)">${refOptions()}</select><div class="tb" style="margin-top:8px"><button onclick="rf('bold')"><b>B</b></button><button onclick="rf('italic')"><i>I</i></button><button onclick="rf('underline')"><u>U</u></button>${HL.map(c=>`<button class="sw" style="background:${c}" onclick="rf('hiliteColor','${c}')"></button>`).join("")}</div><div id="refed" class="refed" contenteditable="true" oninput="refHTML=this.innerHTML"></div><div class="row" style="margin-top:8px"><button class="btn sm" onclick="loadIntoMain($('#refed').innerHTML)">Load into main</button><button class="btn sm" onclick="refSave()">Save as version</button></div><p class="mut">This is a scratch copy you can edit freely. The original stays unchanged.</p>`;if(refHTML)$("#refed").innerHTML=refHTML}
 function refPanelOptions(){const s=$("#refsel");if(s){const v=s.value;s.innerHTML=refOptions();s.value=v}}
 function rf(c,v){$("#refed").focus();document.execCommand(c,false,v)}
-function openRef(v){if(!v)return;const[t,id]=[v.slice(0,1),v.slice(2)];const h=t=="d"?DR.find(x=>x.id==id)?.content:P.find(x=>x.id==id)?.content;refHTML=h||"";PS.ref=true;localStorage.ps2=JSON.stringify(PS);applyPanels();if(!$("#refed"))refPanel();$("#refed").innerHTML=refHTML;if($("#refsel"))$("#refsel").value=v}
+function openRef(v){if(!v)return;const[t,id]=[v.slice(0,1),v.slice(2)];const h=t=="d"?DR.find(x=>x.id==id)?.content:P.find(x=>x.id==id)?.content;refHTML=h||"";PS.ref=true;localStorage.ps3=JSON.stringify(PS);applyPanels();if(!$("#refed"))refPanel();$("#refed").innerHTML=refHTML;if($("#refsel"))$("#refsel").value=v}
 async function refSave(){const h=$("#refed").innerHTML;if(!plain(h))return toast("Nothing to save");const p=cur();const r=await run(sb.from("drafts").insert({workspace_id:WS,user_id:user.id,prompt_id:p.id,content:h,word_count:wc(h),label:"from reference"}).select());if(!DR.some(x=>x.id==r[0].id))DR.unshift(r[0]);renderVers();refPanelOptions();toast("Saved as a version")}
-function renderComments(){const b=$("#pnb_com");if(!b)return;const top=COM.filter(c=>!c.parent_id);
- b.innerHTML=`<div class="mut" id="cselq">${EDS.main?.lastSel?`"${esc(EDS.main.lastSel.slice(0,80))}"`:"Select text in the essay to comment on it, or write a general comment."}</div><div class="row" style="margin:8px 0"><input id="cin" placeholder="Write a comment…" style="flex:1;min-width:0" onkeydown="if(event.key=='Enter')addComment()"><button class="btn sm" onclick="addComment()">Comment</button></div>
- ${top.map(c=>`<div class="cm ${c.resolved?"res":""}">${c.quote?`<q onclick="EDS.main&&EDS.main.selectText('${esc(c.quote).replace(/'/g,"\\'").replace(/\n/g," ")}')">${esc(c.quote.slice(0,120))}</q>`:""}<b style="font-weight:600;color:${hue(c.author||"x")}">${esc(c.author)}</b> <span class="mut">${new Date(c.created_at).toLocaleString()}</span><div>${esc(c.body)}</div>
- ${COM.filter(r=>r.parent_id==c.id).map(r=>`<div style="margin:6px 0 0 14px;border-left:1px solid var(--bd);padding-left:8px"><b style="font-weight:600;color:${hue(r.author||"x")}">${esc(r.author)}</b> ${esc(r.body)}</div>`).join("")}
- <div class="row" style="margin-top:6px"><input id="rp_${c.id}" placeholder="Reply" style="flex:1;min-width:0;padding:5px 10px" onkeydown="if(event.key=='Enter')addComment('${c.id}')"><button class="btn sm" onclick="resolveC('${c.id}',${!c.resolved})">${c.resolved?"Re-open":"Resolve"}</button><button class="btn sm red" onclick="delC('${c.id}')">Delete</button></div></div>`).join("")||'<p class="mut">No comments yet.</p>'}`}
-async function addComment(parent){const el=parent?$("#rp_"+parent):$("#cin"),body=el.value.trim();if(!body)return;const p=cur();const r=await run(sb.from("comments").insert({workspace_id:WS,prompt_id:p.id,user_id:user.id,author:me(),quote:parent?null:(EDS.main?.lastSel||null),body,parent_id:parent||null}).select());if(!COM.some(x=>x.id==r[0].id))COM.push(r[0]);renderComments()}
+
+function selPopInit(){if(window._sp)return;window._sp=1;const pop=document.createElement("div");pop.id="selpop";pop.className="selpop";document.body.appendChild(pop);
+ const base=()=>`<button onclick="spComment()">${ti("msg",15)}Comment</button><button onclick="spCount()">${ti("hash",15)}Word count</button><button onclick="spHL()">${ti("pen",15)}Highlight</button>`;
+ pop.addEventListener("mousedown",e=>e.preventDefault());
+ const upd=()=>{const s=getSelection(),host=$("#eh_main");if(!host||!s||s.isCollapsed||!s.rangeCount||!host.contains(s.anchorNode)||!host.contains(s.focusNode)||!s.toString().trim()){pop.classList.remove("show");return}
+  const r=s.getRangeAt(0).getBoundingClientRect();if(!r.width&&!r.height){pop.classList.remove("show");return}
+  const t=s.toString();if(pop.dataset.t!=t){pop.dataset.t=t;pop.innerHTML=base()}pop.classList.add("show");
+  pop.style.left=Math.max(8,Math.min(innerWidth-pop.offsetWidth-8,r.left+r.width/2-pop.offsetWidth/2))+"px";pop.style.top=Math.max(8,r.top-pop.offsetHeight-10)+"px"};
+ document.addEventListener("selectionchange",upd);window.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",()=>{upd();layoutComments()})}
+function spComment(){const t=($("#selpop").dataset.t||"").trim();if(!t)return;COMPOSE={quote:t};SHOWC=true;localStorage.showc="1";$("#selpop").classList.remove("show");syncSw();renderComments();setTimeout(()=>$("#cnew")&&$("#cnew").focus(),60)}
+function spCount(){const t=($("#selpop").dataset.t||"").trim(),w=t?t.split(/\s+/).length:0,s=t.split(/(?<=[.!?…])\s+/).filter(x=>x.trim()).length;$("#selpop").innerHTML=`<div class="stat"><b>${w}</b> word${w==1?"":"s"}<span class="mut">${t.length} characters</span>${s>1?`<span class="mut">${s} sentences</span>`:""}</div>`}
+function spHL(){EDS.main&&EDS.main.fmt("hl",HL[0]);$("#selpop").classList.remove("show")}
+const cdt=d=>new Date(d).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+function cardHTML(c){const reps=COM.filter(r=>r.parent_id==c.id);return `<div class="ccard ${c.resolved?"res":""}" data-id="${c.id}"><div class="chd"><span class="av" style="background:${hue(c.author||"x")}">${esc((c.author||"?").trim()[0]||"?").toUpperCase()}</span><b>${esc(c.author)}</b><span class="mut">${cdt(c.created_at)}</span></div><div class="cb">${esc(c.body)}</div>${reps.map(r=>`<div class="rep"><b>${esc(r.author)}</b> ${esc(r.body)}</div>`).join("")}<div class="crow"><input id="rp_${c.id}" placeholder="Reply" onkeydown="if(event.key=='Enter')addComment('${c.id}')"><button class="ck" title="${c.resolved?"Re-open":"Resolve"}" onclick="resolveC('${c.id}',${!c.resolved})">✓</button><button class="ck x" title="Delete" onclick="delC('${c.id}')">×</button></div></div>`}
+function renderComments(){const col=$("#cmcol");if(!col)return;
+ if(!SHOWC){col.innerHTML="";layoutComments();return}
+ const keep=[...col.querySelectorAll("input,textarea")].map(e=>[e.id,e.value]),act=document.activeElement&&document.activeElement.id;
+ const top=COM.filter(c=>!c.parent_id);
+ col.innerHTML=`<div class="cmhead"><input id="cin" placeholder="Add a general comment…" onkeydown="if(event.key=='Enter')addComment()"><button class="btn sm" onclick="addComment()">Post</button></div>${COMPOSE?`<div class="ccard compose" id="ccompose" data-id="compose"><div class="cq">“${esc(COMPOSE.quote.slice(0,90))}${COMPOSE.quote.length>90?"…":""}”</div><textarea id="cnew" placeholder="Write a comment…"></textarea><div class="row"><button class="btn sm solid" onclick="postCompose()">Comment</button><button class="btn sm" onclick="cancelCompose()">Cancel</button></div></div>`:""}${top.map(cardHTML).join("")}`;
+ keep.forEach(([id,v])=>{const e=id&&document.getElementById(id);if(e&&v)e.value=v});if(act){const e=document.getElementById(act);e&&e.focus&&e.focus()}
+ layoutComments()}
+function textRange(root,q){if(!q||!root)return null;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];let full="",n;while(n=w.nextNode()){nodes.push({n,s:full.length});full+=n.textContent}
+ let i=full.indexOf(q),len=q.length;
+ if(i<0){const map=[];let nf="";for(let k=0;k<full.length;k++){if(/\s/.test(full[k])){if(nf.endsWith(" "))continue;nf+=" "}else nf+=full[k];map.push(k)}
+  const nq=q.replace(/\s+/g," ").trim(),j=nf.indexOf(nq);if(j<0)return null;i=map[j];len=map[j+nq.length-1]-i+1}
+ const pos=o=>{for(let k=nodes.length-1;k>=0;k--)if(nodes[k].s<=o)return[nodes[k].n,Math.min(o-nodes[k].s,nodes[k].n.length)]};
+ const a=pos(i),b=pos(i+len-1);if(!a||!b)return null;const r=document.createRange();r.setStart(a[0],a[1]);r.setEnd(b[0],Math.min(b[1]+1,b[0].length));return r}
+function layoutComments(){const wrap=$("#pwrap"),col=$("#cmcol"),svg=$("#cmsvg");if(!wrap||!col||!svg)return;wrap.classList.toggle("cm-on",SHOWC);
+ const hl=window.CSS&&CSS.highlights;if(!SHOWC){svg.innerHTML="";hl&&hl.delete("cmq");wrap.style.minHeight="";return}
+ const root=$("#eh_main .ql-editor")||$("#eh_main"),wr=wrap.getBoundingClientRect(),cr=col.getBoundingClientRect(),head=col.querySelector(".cmhead");
+ const meta=[...col.querySelectorAll(".ccard")].map(el=>{let q=null;if(el.id=="ccompose")q=COMPOSE&&COMPOSE.quote;else{const c=COM.find(x=>x.id==el.dataset.id);q=c&&c.quote}
+  const r=q?textRange(root,q):null;let rect=null;if(r){const rs=r.getClientRects();rect=rs[rs.length-1]||null}return{el,r,rect,ty:rect?rect.top-wr.top:null,res:el.classList.contains("res")}});
+ let cy=head?head.offsetHeight+12:0;const order=[...meta.filter(m=>m.ty===null),...meta.filter(m=>m.ty!==null).sort((a,b)=>a.ty-b.ty)];
+ order.forEach(m=>{const t=m.ty===null?cy:Math.max(cy,m.ty-14);m.el.style.top=t+"px";m.top=t;cy=t+m.el.offsetHeight+10});
+ wrap.style.minHeight=Math.max(cy,0)+"px";
+ const x2=cr.left-wr.left-8;let d="";order.filter(m=>m.rect).forEach(m=>{const x1=m.rect.right-wr.left+2,y1=m.rect.bottom-wr.top-4,y2=m.top+20,col2=m.res?"rgba(232,169,58,.35)":"#e8a93a";
+  d+=`<path d="M${x1} ${y1} C${x1+70} ${y1},${x2-70} ${y2},${x2} ${y2}" fill="none" stroke="${col2}" stroke-width="1.6"/><circle cx="${x1}" cy="${y1}" r="3" fill="${col2}"/><circle cx="${x2}" cy="${y2}" r="3" fill="${col2}"/>`});
+ svg.innerHTML=d;if(hl&&window.Highlight){const rs=order.filter(m=>m.r).map(m=>m.r);rs.length?hl.set("cmq",new Highlight(...rs)):hl.delete("cmq")}}
+async function postCompose(){const el=$("#cnew"),body=el&&el.value.trim();if(!body||!COMPOSE)return;const q=COMPOSE.quote;COMPOSE=null;await addCommentRow(null,body,q)}
+function cancelCompose(){COMPOSE=null;renderComments()}
+async function addCommentRow(parent,body,quote){const p=cur();const r=await run(sb.from("comments").insert({workspace_id:WS,prompt_id:p.id,user_id:user.id,author:me(),quote:parent?null:(quote||null),body,parent_id:parent||null}).select());if(!COM.some(x=>x.id==r[0].id))COM.push(r[0]);renderComments()}
+async function addComment(parent){const el=parent?$("#rp_"+parent):$("#cin"),body=el&&el.value.trim();if(!body)return;el.value="";await addCommentRow(parent,body,null)}
 async function resolveC(id,v){await run(sb.from("comments").update({resolved:v}).eq("id",id));COM.find(c=>c.id==id).resolved=v;renderComments()}
 async function delC(id){await run(sb.from("comments").delete().eq("id",id));COM=COM.filter(c=>c.id!=id&&c.parent_id!=id);renderComments()}
-function renderSent(){const b=$("#pnb_sent");if(!b||!EDS.main)return b&&(b.innerHTML='<p class="mut">Open the Writing panel to see sentence lengths.</p>');
- const text=EDS.main.getText().replace(/\s+/g," ").trim(),ss=text.split(/(?<=[.!?…])\s+/).filter(s=>s.trim());
- const lens=ss.map(s=>s.trim().split(/\s+/).length),avg=lens.length?Math.round(lens.reduce((a,x)=>a+x,0)/lens.length):0;
- b.innerHTML=`<p class="mut">${ss.length} sentences · average ${avg} words. Long sentences (30+) are flagged.</p>${ss.map((s,i)=>`<div class="sentrow" onclick="EDS.main.selectText(this.dataset.s)" data-s="${esc(s)}"><b class="${lens[i]>=40?"bad":lens[i]>=30?"warn":""}">${lens[i]}</b><span>${esc(s)}</span></div>`).join("")||'<p class="mut">Start writing to see each sentence.</p>'}`}
+async function retitle(id,v){const d=DR.find(x=>x.id==id);if(d)d.label=v.trim()||null;await run(sb.from("drafts").update({label:v.trim()||null}).eq("id",id));refPanelOptions();toast("Renamed")}
+function renderVers(){const b=$("#pnb_vers");if(!b)return;b.innerHTML=`<div class="row" style="margin-bottom:8px"><input id="vlab" placeholder="Name this version (optional)" style="flex:1;min-width:0;margin:0"><button class="btn sm" onclick="saveVersion($('#vlab').value)">Save version</button></div>${DR.map(x=>`<div class="cm"><input class="vt" value="${esc(x.label||"")}" placeholder="Untitled version" onchange="retitle('${x.id}',this.value)"><div class="mut">${new Date(x.created_at).toLocaleString()} · ${x.word_count} words</div><div class="mut" style="margin:3px 0 6px">${esc(plain(x.content).slice(0,90))}…</div><div class="row"><button class="btn sm" onclick="openRef('d:${x.id}')">Open and edit</button><button class="btn sm" onclick="restoreV('${x.id}')">Restore to main</button><button class="btn sm red" onclick="delV('${x.id}')">Delete</button></div></div>`).join("")||'<p class="mut">No versions yet.</p>'}`}
 
 /* ---------- UCAS page ---------- */
 function ucasPage(r){CUR=null;document.body.dataset.page="write";const qs=P.filter(isUC).sort((a,b)=>a.title.localeCompare(b.title)),u=U.find(x=>x.name=="UCAS (UK)");
